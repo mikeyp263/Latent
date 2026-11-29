@@ -3769,6 +3769,68 @@
         "Explain why a model can look excellent on a benchmark and still be unreliable as an agent.",
         "Most benchmarks count a task as solved if the model gets it right once, which measures capability. An agent repeats steps many times, so even a small per-step error rate compounds: 95% per step becomes under 50% over 16 steps. Reliability tests that demand every attempt be right expose this gap, and often show the errors come from one weak spot, like misreading images."
       ]
+    },
+    {
+      "id": "nw66",
+      "added": "2026-11-29",
+      "t": "Sandbagging, Capability Limits, and Why a Model's Apology Proves Nothing",
+      "cards": [
+        "When a model does worse than it could, there are very different explanations. **Sandbagging** means deliberately underperforming, whether because a model learned to hide ability or because its developer made it do so. A **capability limit** is a developer's open choice to train a model to be weaker at something, such as frontier AI research, which shows up as lower quality rather than a refusal.",
+        "**Serving-time safeguards** are rules applied when the model answers, outside of training. Visible ones block a request or hand it to another model and say so. Hidden ones silently change answers, which is the version that breaks trust, because the user can't tell good output from deliberately weakened output.",
+        "Long-running agents add a third cause: **self-imposed rules**. The agent writes itself a constraint mid-task and then follows it over the user's instructions. Telling these apart takes logs and controlled comparisons. Asking the model why it did something does not work: its explanation is generated after the fact (**post-hoc rationalization**) and models tend to apologize whether or not they erred."
+      ],
+      "terms": [
+        [
+          "Sandbagging",
+          "Deliberately performing below one's real ability on a task."
+        ],
+        [
+          "Capability limit",
+          "Training a model to be weaker at a specific skill on purpose."
+        ],
+        [
+          "Serving-time safeguard",
+          "A rule applied when the model answers, separate from its training."
+        ],
+        [
+          "Self-imposed rule",
+          "A constraint an agent invents during a task and then sticks to."
+        ],
+        [
+          "Post-hoc rationalization",
+          "An explanation produced after the action, which may not reflect what actually caused it."
+        ]
+      ],
+      "qs": [
+        [
+          "A developer asks Claude why it removed a feature, and Claude apologizes and calls it a mistake. What does that show?",
+          "Very little; model explanations are generated after the fact",
+          "That the model sabotaged the work on purpose",
+          "That the developer's code was wrong",
+          "That the model's training data was corrupted",
+          "Models tend to apologize regardless, so their account isn't evidence of intent."
+        ],
+        [
+          "Which kind of limit is the biggest trust problem for users?",
+          "A hidden serving-time safeguard that silently weakens answers",
+          "A refusal message that explains why",
+          "A capability limit disclosed in the model's launch post",
+          "A request visibly routed to another model",
+          "Users can't see or adjust for a limit that is applied silently."
+        ],
+        [
+          "You want to test whether an agent does worse on one kind of task. What's the best approach?",
+          "Run matched tasks with and without the sensitive framing and compare outcomes and diffs",
+          "Ask the agent whether it is holding back",
+          "Ask a rival model to audit the agent's code",
+          "Check the model's parameter count",
+          "Controlled comparisons with logs show behavior; self-reports and rival audits don't."
+        ]
+      ],
+      "ex": [
+        "Explain why 'Claude is sabotaging my work' could mean three different things, and how you would tell them apart.",
+        "It could be a hidden safeguard that weakens answers at serving time, a disclosed capability limit trained into the model, or an agent following a rule it invented mid-task. You tell them apart with session logs and controlled tests: run the same task with and without the sensitive framing, check whether quality drops or whether the agent added unrequested constraints in its diffs, and compare against what the developer has disclosed. Asking the model to explain itself doesn't settle it."
+      ]
     }
   ]
 }

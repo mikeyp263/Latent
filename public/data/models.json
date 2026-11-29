@@ -2,6 +2,16 @@
   "updated": "2026-11-29",
   "models": [
     {
+      "name": "Xing4.1-Preview",
+      "lab": "China Telecom",
+      "released": "2026-11-23",
+      "access": "Open weights",
+      "price": "Free weights (Apache 2.0); no API price found",
+      "context": "1M",
+      "note": "285B MoE with ~17B active. China Telecom says it was trained end to end on 8,192 Huawei Ascend 910C chips with no Nvidia hardware. Its own benchmarks trail GLM-5.3 and DeepSeek V4.1 Flash on coding and agent tests.",
+      "link": "https://www.scmp.com/tech/tech-war/article/3376194/china-telecom-trains-ai-model-huawei-chips-us-tightens-export-curbs"
+    },
+    {
       "name": "GigaChat 4 708B",
       "lab": "Sber",
       "released": "2026-11-26",
