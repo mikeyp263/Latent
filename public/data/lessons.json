@@ -3707,6 +3707,68 @@
         "Explain why AI trade secret lawsuits focus on what employees downloaded rather than where they went to work.",
         "Because in California most non-competes are void, so a company can't stop people from changing jobs. Trade secret law protects specific confidential information, so the case has to show the person took or used something secret, like files moved to a personal account. Evidence of copying is what lets a company seek an injunction against the new employer."
       ]
+    },
+    {
+      "id": "nw65",
+      "added": "2026-11-29",
+      "t": "Capability vs. Reliability: pass@k and pass^k",
+      "cards": [
+        "Benchmarks usually ask whether a model can solve a task. **pass@k** scores a task as solved if any of k attempts is right, so it rewards a model that gets there sometimes. That measures **capability**: the ceiling of what the model can do.",
+        "Agents need something else: **reliability**, getting it right every time. **pass^k** (pass to the k) counts a task only if all k attempts are right. If a model succeeds 90% of the time on one try, its chance of 10 straight successes is about 0.9^10, or 35%. Small error rates compound fast over repeated or multi-step work.",
+        "Reliability benchmarks such as DeepMind's Humanity's First Exam use easy tasks, small variations of the same question, and strict all-or-nothing scoring. They often reveal that errors cluster in one place, such as **perception** (misreading an image), and that more thinking time does not help when the model's inputs are wrong to begin with."
+      ],
+      "terms": [
+        [
+          "pass@k",
+          "A task counts as solved if at least one of k attempts is correct."
+        ],
+        [
+          "pass^k",
+          "A task counts as solved only if all k attempts are correct."
+        ],
+        [
+          "Capability",
+          "What a model can do at its best."
+        ],
+        [
+          "Reliability",
+          "How consistently a model does it, across repeats and small changes."
+        ],
+        [
+          "Compounding error",
+          "Per-step failure rates multiplying over many steps, so long tasks fail far more often than single steps."
+        ]
+      ],
+      "qs": [
+        [
+          "A model answers a question correctly 95% of the time. Roughly how often will it get 16 in a row right?",
+          "About 44% of the time",
+          "About 95% of the time",
+          "About 80% of the time",
+          "Almost never, under 5%",
+          "0.95 to the 16th power is about 0.44, so small error rates compound quickly."
+        ],
+        [
+          "A lab reports a high pass@5 score for its agent. What should a buyer ask?",
+          "How often it succeeds on every run, not just at least once",
+          "Whether pass@10 is even higher",
+          "How many parameters it has",
+          "Whether the benchmark is open source",
+          "pass@k shows capability; deployed agents need consistent success."
+        ],
+        [
+          "A model fails a reliability test mainly by misreading images. Will letting it think longer help much?",
+          "Probably not, because its reasoning starts from wrong facts",
+          "Yes, more thinking always fixes errors",
+          "Yes, perception errors are reasoning errors",
+          "Only if pass@k is used instead",
+          "Extra test-time compute helps reasoning, not the accuracy of what the model sees."
+        ]
+      ],
+      "ex": [
+        "Explain why a model can look excellent on a benchmark and still be unreliable as an agent.",
+        "Most benchmarks count a task as solved if the model gets it right once, which measures capability. An agent repeats steps many times, so even a small per-step error rate compounds: 95% per step becomes under 50% over 16 steps. Reliability tests that demand every attempt be right expose this gap, and often show the errors come from one weak spot, like misreading images."
+      ]
     }
   ]
 }
