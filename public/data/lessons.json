@@ -3893,6 +3893,68 @@
         "Explain the difference between a theoretical cryptanalysis advance and a practical break.",
         "A theoretical advance lowers the estimated cost of the best attack, which may shrink a scheme's security margin and prompt larger keys. A practical break is an attack that can actually be run against real deployed systems with realistic resources. Most results are the first kind; only the second means data is exposed now."
       ]
+    },
+    {
+      "id": "nw68",
+      "added": "2026-11-30",
+      "t": "Quantum Attacks, Running Times, and Harvest Now, Decrypt Later",
+      "cards": [
+        "Computer scientists rate algorithms by how their cost grows with the problem size n. **Polynomial** time (like n^3) is considered efficient. **Exponential** time (like 2^n) is hopeless for large n, which is what encryption relies on. **Quasi-polynomial** time sits between them, roughly n raised to a power that grows slowly with n. Moving an attack from exponential to quasi-polynomial is a major theoretical shift, even if real-world constants keep it expensive.",
+        "A **quantum algorithm** only runs on a quantum computer. Shor's algorithm already breaks RSA and elliptic curves in polynomial time, but needs a large **fault-tolerant** machine with millions of physical qubits that nobody has built. So a quantum attack on a scheme is a warning about the future, not a break of today's systems.",
+        "The future still matters because of **harvest now, decrypt later**: adversaries can record encrypted traffic today and decrypt it once quantum computers arrive. That is why the world is deploying post-quantum schemes like ML-KEM now, often in **hybrid** mode alongside elliptic curves, so a connection stays safe as long as either one holds."
+      ],
+      "terms": [
+        [
+          "Polynomial time",
+          "Cost grows like a fixed power of the input size; considered efficient."
+        ],
+        [
+          "Quasi-polynomial time",
+          "Slower than any polynomial but far faster than exponential."
+        ],
+        [
+          "Fault-tolerant quantum computer",
+          "A quantum machine with enough error correction to run long algorithms like Shor's; not yet built."
+        ],
+        [
+          "Harvest now, decrypt later",
+          "Recording encrypted data today to decrypt once better attacks or machines exist."
+        ],
+        [
+          "Hybrid key exchange",
+          "Combining a classical and a post-quantum method so the connection is safe if either one holds."
+        ]
+      ],
+      "qs": [
+        [
+          "A paper gives a quasi-polynomial quantum algorithm against a post-quantum scheme. Is web traffic exposed today?",
+          "No, it needs a large quantum computer that doesn't exist yet",
+          "Yes, all HTTPS traffic can be read now",
+          "Yes, but only on phones",
+          "No, because quasi-polynomial means it never finishes",
+          "Quantum algorithms need fault-tolerant hardware; the risk is to data that must stay secret for years."
+        ],
+        [
+          "Why would an attack on ML-KEM worry someone protecting state secrets even before quantum computers exist?",
+          "Adversaries may be recording traffic now to decrypt later",
+          "ML-KEM is used only by banks",
+          "It would make RSA weaker immediately",
+          "Quantum computers are sold in stores",
+          "Harvest now, decrypt later means long-lived secrets are at risk once the machines arrive."
+        ],
+        [
+          "A browser uses hybrid elliptic-curve plus ML-KEM key exchange. A quantum attack on ML-KEM is published. What changes for today's connections?",
+          "Little for now, since the elliptic-curve part still resists classical attackers",
+          "Everything is instantly broken",
+          "The browser must turn off encryption",
+          "Only the hybrid part is safer than ML-KEM alone, so nothing protects it",
+          "Hybrid mode stays secure if either component holds; the long-term quantum protection is what's weakened."
+        ]
+      ],
+      "ex": [
+        "Explain why a quantum attack on a post-quantum standard matters even though no large quantum computer exists.",
+        "Because adversaries can record encrypted traffic now and decrypt it once large quantum computers exist, data that must stay secret for years depends on schemes that will resist them. A quantum attack on ML-KEM weakens that future protection, even though today's hybrid connections remain safe against current, classical attackers."
+      ]
     }
   ]
 }
