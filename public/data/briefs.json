@@ -1,6 +1,532 @@
 {
   "editions": [
     {
+      "id": "2026-11-30-am",
+      "date": "2026-11-30",
+      "edition": "Morning",
+      "stories": [
+        {
+          "kicker": "Security",
+          "headline": "21 cryptographers form an incident review group as unconfirmed rumors spread that an AI lab advanced lattice cryptanalysis",
+          "summary": "No paper, no lab statement and no broken system so far: the new group has a roster and a blank 'forthcoming statement', and the rumors trace back to social media posts and a closed MIT workshop.",
+          "stats": [
+            [
+              "21",
+              "Members on the CIRG roster"
+            ],
+            [
+              "0",
+              "Public papers or lab statements on a new break"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "Over the weekend a group calling itself the Cryptography Incident Review Group (CIRG) appeared at cirg.org with 21 members, all well known academic and industry cryptographers. The roster, as listed by Tech Times, includes Dan Boneh (Stanford), Matthew Green (Johns Hopkins), Yael Tauman Kalai, Vinod Vaikuntanathan and Ryan Williams (MIT), Nadia Heninger and Daniele Micciancio (UC San Diego), Chris Peikert, Vadim Lyubashevsky (IBM Research), Phong Nguyen (Inria) and Eran Tromer (Boston University). Members serve in a personal capacity. The site says the group advises on \"how to disclose a break, communicate with those affected and plan for cryptographic resilience\" (quoted by SiliconANGLE). Its only statement is a placeholder titled \"Forthcoming statement,\" still empty as of Sunday evening.",
+                "Anthropic software engineer Steve Weis drew attention to it by sharing the site on X early Sunday, which set off speculation that Anthropic was behind it. He later wrote that it is \"an independent review group for cryptography work, not an Anthropic group\" and that his post \"should not be taken as any sort of announcement.\" Anthropic did not reply to CyberScoop's request for comment. No statement from OpenAI or Google appears in the coverage.",
+                "The rumors themselves have several strands. Scott Aaronson wrote on Nov 25 that he was \"virtually certain, from multiple reliable sources\" that AI labs are sitting on unannounced results, then said his confidence in the specifics was much lower. Commentator Andrew Curran posted Sunday that Anthropic had made a major theoretical advance in lattice cryptanalysis, presented at an invitation-only \"Lattice Frontier\" workshop at MIT on Nov 16 and 17, and that it does not yield a practical attack on deployed systems. He predicted an announcement as early as Monday; none had appeared by Monday morning. Tech Times reports that a workshop panel titled \"Understanding the Anthropic results\" was renamed \"Discussion\" on Sunday, and that the workshop's organizers are also CIRG members. Separate claims that an AI lab \"cracked\" the elliptic-curve signatures used by Bitcoin, or found fast factoring that breaks RSA, trace to an anonymous X post on Nov 15 with no evidence (per Galaxy Digital's Alex Thorn, cited by SiliconANGLE). Elon Musk replied to one such post that he had \"heard this from a few people.\""
+              ]
+            },
+            {
+              "h": "What is confirmed vs. rumored",
+              "table": [
+                [
+                  "Confirmed: CIRG exists",
+                  "21 named members; no charter, founder or stated authority"
+                ],
+                [
+                  "Confirmed: earlier AI results",
+                  "Anthropic's July attacks on HAWK (a post-quantum candidate) and 7-round AES-128; Anthropic said neither affects deployed systems"
+                ],
+                [
+                  "Reported, not confirmed",
+                  "An Anthropic lattice cryptanalysis result shown at a closed MIT workshop"
+                ],
+                [
+                  "No evidence",
+                  "Any practical break of RSA, Bitcoin's ECDSA, or deployed post-quantum standards"
+                ]
+              ],
+              "note": "From CyberScoop, SiliconANGLE, Tech Times and Cointelegraph. Workshop details are Tech Times' and Cointelegraph's reporting, not confirmed by MIT or Anthropic."
+            },
+            {
+              "h": "What the jargon means",
+              "p": [
+                "**Lattice cryptography:** encryption built on hard geometry problems in many dimensions. It is the basis of the new post-quantum standards (such as NIST's ML-KEM and ML-DSA) meant to survive quantum computers.",
+                "**Cryptanalysis:** the study of attacks on encryption. A \"theoretical\" advance can shave the estimated cost of an attack without making it practical, which is why experts separate it from a \"break.\"",
+                "**RSA and ECDSA:** today's main public-key systems. RSA relies on factoring being hard; ECDSA (used for Bitcoin and Ethereum signatures) relies on elliptic curves."
+              ]
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "Treat this as a rumor cycle with one real signal. The real part: serious cryptographers have organized to handle disclosure of AI-found weaknesses, which suggests they expect such results to keep coming, and AI labs have already produced genuine, if impractical, attacks this year. The rest is unverified. Even the most specific claim, Curran's, describes a theoretical lattice result with no practical attack, which is very different from \"AI broke encryption.\"",
+                "If a lattice result does land, it matters more for planning than for today's security: governments and companies are mid-migration to lattice-based post-quantum schemes, and a weakening would mean larger keys or extra safety margins rather than an emergency. CIRG member Vaikuntanathan's own take was that some speculation is \"blown up, others flat out wrong,\" while urging backup plans. Crypto markets fell over the week (Cointelegraph has Bitcoin down 2.1% to $59,408), but the outlet does not attribute the move to the rumors."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "CIRG's \"forthcoming statement\"; any paper, ePrint posting or Anthropic statement on a lattice result; and whether NIST comments on its post-quantum standards."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "CyberScoop",
+              "title": "Cryptographers form review group in the midst of rumors over encryption discoveries",
+              "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"
+            },
+            {
+              "name": "SiliconANGLE",
+              "title": "Cryptography researchers form new group amid rising speculation about AI's ability to break encryption",
+              "url": "https://siliconangle.com/2026/11/29/cryptography-researchers-form-new-group-amid-rising-speculation-about-ais-ability-to-break-encryption/"
+            },
+            {
+              "name": "Tech Times",
+              "title": "AI Encryption Break Rumors: 21 Cryptographers Form Review Group With No Stated Authority",
+              "url": "https://www.techtimes.com/articles/331791/20261130/ai-encryption-break-rumors-21-cryptographers-form-review-group-no-stated-authority.htm"
+            },
+            {
+              "name": "Cointelegraph",
+              "title": "Anthropic lattice 'advance' report, K-shaped crypto recovery: Hodler's Digest",
+              "url": "https://cointelegraph.com/magazine/anthropic-lattice-breakthrough-report-but-many-rumors-wrong-hodlers-digest"
+            }
+          ]
+        },
+        {
+          "kicker": "Research",
+          "headline": "DeepMind's Koray Kavukcuoglu credits AI self-improvement for Gemini's comeback, though Google's own data shows no significant speedup",
+          "summary": "In a Financial Times interview he tied four Gemini 4 releases in six weeks to recursive self-improvement, but gave no figures for how much the AI contributed.",
+          "stats": [
+            [
+              "4",
+              "Gemini 4 models since Oct 13"
+            ],
+            [
+              "11.9%",
+              "DeepMind code changes fully handed to agents (Sept)"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "Google DeepMind senior vice president Koray Kavukcuoglu told the Financial Times, in an interview published Sunday, that recursive self-improvement (RSI), meaning AI systems helping build their successors, is behind the lab's recent run of releases: Gemini 4 Argon (Oct 13), Carbon, Hydrogen and Neon (Nov 18). He said Google would not fully give up human oversight of that process and called Neon the most encouraging of the four. \"Six, seven months ago we saw the investments that we needed to do, made the right bets,\" he said, as quoted in follow-up coverage. He did not give user numbers or say how much of the research AI performed.",
+                "That claim sits awkwardly with Google's own published measurements. Google's safety report for Argon found \"no significant end-to-end acceleration of AI R&D,\" and a DeepMind researcher, Haydn Belfield, attributed the faster pace to more compute and organizational investment rather than AI-driven acceleration (per Startup Fortune, citing The Next Web and Decrypt)."
+              ]
+            },
+            {
+              "h": "By the numbers",
+              "table": [
+                [
+                  "Code changes handed entirely to AI agents",
+                  "7.5% (April) to 11.9% (September)"
+                ],
+                [
+                  "Of those, still needing a person",
+                  "About 88%"
+                ],
+                [
+                  "Capability index gain per month",
+                  "0.091 before Apr 1, 0.118 after (not statistically significant)"
+                ],
+                [
+                  "METR's estimate for Anthropic (Nov 5)",
+                  "About 2x its earlier rate, roughly 80% due to AI, highly uncertain"
+                ]
+              ],
+              "note": "Google figures from its own report as relayed by Startup Fortune; METR figure from METR's Nov 5 assessment as summarized by Resultsense."
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "Every frontier lab now says its models are speeding up its own research, and investors and regulators reward that story. The evidence is thin and mostly self-reported. Google's numbers show real but modest automation (about one in eight code changes) and a capability trend that its own authors would not call a break. A faster release cadence can come from compute, reorganization and focus as easily as from AI doing the research.",
+                "For people building on Gemini, the practical effect is the pace itself: four flagship-tier models in six weeks means faster price and capability shifts, and more churn in which model to target."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "Whether Google publishes a quantified estimate of AI's share of the speedup, as METR did for Anthropic, and how Anthropic answers the UK committee asking for its unredacted METR report."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "Financial Times",
+              "title": "Interview with Google DeepMind's Koray Kavukcuoglu",
+              "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+            },
+            {
+              "name": "Startup Fortune",
+              "title": "Google DeepMind says AI is speeding up Gemini but hasn't shown how much",
+              "url": "https://startupfortune.com/google-deepmind-says-ai-is-speeding-up-gemini-but-hasnt-shown-how-much/"
+            },
+            {
+              "name": "DigitalToday",
+              "title": "Tech Insight: Gemini's recent performance leap driven by AI self-improvement",
+              "url": "https://www.digitaltoday.co.kr/en/view/132141/tech-insight-geminis-recent-performance-leap-driven-by-ai-self-improvement"
+            }
+          ]
+        },
+        {
+          "kicker": "Policy",
+          "headline": "UK MPs give Anthropic until Dec 4 to hand over the unredacted METR report on how fast AI is speeding up its research",
+          "summary": "Committee chair Liam Byrne wants the full report and an explanation of the redactions, which removed most of the evidence METR found most informative.",
+          "stats": [
+            [
+              "Dec 4",
+              "Deadline for Anthropic's reply"
+            ],
+            [
+              "~2x",
+              "METR's estimate of Anthropic's acceleration"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "Liam Byrne, chair of the House of Commons Business, Innovation, Science and Trade Committee, wrote to Anthropic's head of UK and Ireland on Nov 27 asking for the full, unredacted version of METR's Nov 5 assessment of how much AI is accelerating Anthropic's own research, or the omitted material, plus an explanation of the basis for the redactions. He asked for a reply by Friday, Dec 4. The letter does not invoke any power to compel. It is part of the committee's inquiry into AI adoption, safety and governance, which takes written evidence until Jan 10, 2027.",
+                "METR, an independent evaluator, spent 11 weeks inside Anthropic. Its public version estimates that as of October Anthropic was improving capabilities on well-specified tasks at roughly twice the rate of March 2024 to October 2025, with a plausible range of 1.3x to 3x, and guessed that AI accounts for most of that speedup, perhaps about 80%. Anthropic held redaction rights and cut what METR called a majority of the evidence it found most informative, including intermediate measures, algorithmic progress estimates and forecasts. Anthropic said it removed confidential information that could help rivals. METR said it was \"extremely unlikely\" Anthropic was trying to mislead, but that the public \"has to rely on METR's judgment much more than would be ideal.\""
+              ]
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "This is the first time a legislature has asked a lab for the evidence behind an outside safety assessment rather than the lab's own summary. It tests a weak spot in voluntary oversight: the lab chooses the evaluator, grants the access, and controls what the public sees. Anthropic has already told investors, in its IPO filing, that it met its own AI R&D threshold, so the redacted material is what would let outsiders check how far past that line it is.",
+                "Anthropic can comply privately (committees often accept confidential evidence), decline, or offer a partial version. Without compulsion, the reply will mostly show how much a newly public lab is willing to share with a foreign parliament."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "Anthropic's reply by Dec 4, and whether the committee publishes it or moves to formal powers."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "UK Parliament",
+              "title": "Letter from the Chair to Anthropic, 27 November 2026",
+              "url": "https://committees.parliament.uk/publications/56062/standard/pdf/"
+            },
+            {
+              "name": "Dealroom News",
+              "title": "UK MPs give Anthropic until December 4 to unredact METR's AI acceleration report",
+              "url": "https://dealroom.co/news/176916-uk-mps-give-anthropic-until-december-4-to-unredact-metr-s-ai-acceleratio/"
+            },
+            {
+              "name": "Snape Report",
+              "title": "UK MPs ask Anthropic for the unredacted METR report on AI speeding up its own research",
+              "url": "https://snapereport.com/s/uk-mps-ask-anthropic-for-unredacted-metr-ai-rd-acceleration-report"
+            },
+            {
+              "name": "Resultsense",
+              "title": "METR measured Anthropic's AI speed-up, but most of the key evidence stayed private",
+              "url": "https://www.resultsense.com/insights/2026-11-09-metr-anthropic-redactions-evaluation-led-oversight/"
+            }
+          ]
+        }
+      ],
+      "ahead": [
+        {
+          "when": "Fri Dec 4",
+          "what": "Anthropic's deadline to answer the UK Business, Innovation, Science and Trade Committee's request for the unredacted METR report."
+        },
+        {
+          "when": "Any day",
+          "what": "The Cryptography Incident Review Group's 'forthcoming statement', and any paper or Anthropic statement on a rumored lattice cryptanalysis result."
+        },
+        {
+          "when": "Nov 30 to Dec 1",
+          "what": "Stripe's Cyber Monday and Travel Tuesday AI agent spending data; Adobe forecasts $15.1 billion in Cyber Monday online sales."
+        },
+        {
+          "when": "Tue Dec 1",
+          "what": "EU telecom ministers discuss the Cloud and AI Development Act, which aims to at least triple EU data center capacity."
+        },
+        {
+          "when": "Jan 7, 2027",
+          "what": "Belgium's Council of State hears Google's appeal over the refused Farciennes data center permit."
+        },
+        {
+          "when": "Within 90 days",
+          "what": "Deadline, as reported by the FT, for cloud providers in Singapore, Malaysia, Thailand and Indonesia to apply for US licenses under the Nov 19 rule; whether Nvidia resumes server shipments to the region."
+        },
+        {
+          "when": "Pending",
+          "what": "Any Nvidia, Commerce or Megaspeed response to Bloomberg's report of GB300 and GB200 hardware at a Shanghai site, and whether US authorities open a new diversion case."
+        },
+        {
+          "when": "Pending",
+          "what": "FCC decision on SpaceX's orbital-debris plan for Starmind satellites above 600 km and its request to waive the five-year deorbit rule."
+        },
+        {
+          "when": "Late Feb 2027",
+          "what": "New York's five-year ban on AI chatbot toys takes effect, 90 days after signing."
+        },
+        {
+          "when": "Q3 2027",
+          "what": "SpaceX's target for launching the first Starmind orbital data center satellites on Starship; the FCC's own deadline is seven years."
+        },
+        {
+          "when": "Within 90 days",
+          "what": "S&P's CreditWatch decision on Nvidia's AA rating, after it meets the board and management. Any cut would likely be one notch."
+        },
+        {
+          "when": "Ongoing",
+          "what": "FinCEN's investigation of the intrusion and return of systems it took offline, and any on-record CIA or ODNI statement on the scope of the open-source intelligence system breach."
+        },
+        {
+          "when": "Pending",
+          "what": "Outside review of the Cogentic papers in Google Research's repository, especially the claimed proven L[1/3] factoring bound."
+        },
+        {
+          "when": "Jan 2027 at earliest",
+          "what": "Proposed Section 301 excess-capacity tariffs on 14 trading partners (20% on China) take effect only after a comment period and hearing; dates and product lists not yet published. Mexico and Norway still under review."
+        },
+        {
+          "when": "Pending",
+          "what": "Human review of the Anthropic and OpenAI VP ≠ VNP proofs, especially whether the Lean statements match the standard definitions."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether South Korea deploys its 10.76 trillion won stabilization fund; China's margin cut takes effect Nov 30."
+        },
+        {
+          "when": "Pending",
+          "what": "Federal Register publication of Megaspeed's Entity List addition, and any charges from the Justice Department's criminal probe."
+        },
+        {
+          "when": "Pending",
+          "what": "Regulatory clearance and closing of Amazon's purchase of Decart's optimization technology; no date given."
+        },
+        {
+          "when": "Pending",
+          "what": "Results of Nvidia's independent board investigation into reports that Huang was targeted by a foreign intelligence effort, and the hiring of a new chief compliance officer."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether other labs publish pretraining log-perplexity numbers or answer OpenAI's call for shared limits."
+        },
+        {
+          "when": "Pending",
+          "what": "GLM-5.4 benchmarks, API access, and open weights; Z.ai gave no dates."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Levent Alpöge's promised write-up and talks on his Riemann proof, and MIT's remaining reproducibility checks. The Lean and Mathlib communities certified the statement and proof on Nov 21."
+        },
+        {
+          "when": "Coming days",
+          "what": "Ravi Vakil's updates on problems readers found in Alessandro Masullo's 940-page GRH draft, and the certificate for Buckmaster and Alpöge's claimed unforced Navier-Stokes blowup."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Nvidia's delayed quarterly 10-Q filing, the findings of its independent board committee, and any detail on what the SEC's accounting inquiry covers."
+        },
+        {
+          "when": "Wed Dec 9",
+          "what": "Federal Reserve decision; futures priced about 97% odds of a rate hike on Nov 25, per CME FedWatch as cited by Fox Business."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Whether more large US banks follow Citi, PNC, Citizens, JPMorgan, and Bank of America in making customers liable for what third-party AI agents do in their accounts."
+        },
+        {
+          "when": "Pending",
+          "what": "Commerce's response to the House release of China chip license data, and what California's subpoena to Nvidia demands."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether Nvidia and Inception confirm the reported $500 million-plus acquisition."
+        },
+        {
+          "when": "Any day",
+          "what": "Grok 4.8's rollout. Musk said this week it has not rolled out for general use yet, only trials behind the scenes; no model card or API listing found as of Wednesday morning."
+        },
+        {
+          "when": "Pending",
+          "what": "Federal Register publication of Commerce's remote-access chip rule, which sets its effective date and comment window. Data centers already serving Chinese-headquartered firms then have 90 days to get licenses."
+        },
+        {
+          "when": "Early Dec",
+          "what": "Transluce begins a six-week embedded review of OpenAI's internal alignment evaluations; Apollo's four-month pilot start date not yet given."
+        },
+        {
+          "when": "Overdue",
+          "what": "The administration's promised inventory of federal rules that apply to AI labs, due 'in the next week or two' per the Pentagon CTO on Nov 4."
+        },
+        {
+          "when": "Overdue",
+          "what": "Nvidia's $1 billion pre-IPO financing tranche for Nscale is expected to close."
+        },
+        {
+          "when": "Tue Dec 1",
+          "what": "Character.AI's asset auction at 10 a.m. ET, including chat logs from more than 21 million US accounts; no ruling yet on the states' request to exclude minors' chats. Sale hearing reported for Dec 3."
+        },
+        {
+          "when": "Overdue",
+          "what": "The White House science adviser's proposed legislative language for a federal 'super intelligence' definition, due Nov 28 under the Sept 29 executive order. No public proposal found as of Saturday afternoon."
+        },
+        {
+          "when": "Tue Dec 1",
+          "what": "House chairs' requested closed-door transcribed interview with Jensen Huang; Nvidia general counsel Tim Teter requested Dec 2."
+        },
+        {
+          "when": "Dec 1",
+          "what": "Intro pricing ends for Gemini 4 Argon and Gemini 4 Carbon: $2/$10 rises to $4/$20 per million tokens."
+        },
+        {
+          "when": "Dec 1",
+          "what": "Earliest date MSCI could add Anthropic to its global indexes; Bloomberg reports possible Nasdaq-100 inclusion on Dec 21."
+        },
+        {
+          "when": "Thu Dec 3",
+          "what": "Senate Banking's requested public hearing with Jensen Huang; Commerce's Jeffrey Kessler invited to a House hearing the same day."
+        },
+        {
+          "when": "Mid-Dec",
+          "what": "Trump and Xi are due to meet again at the G20 in Miami; watch for a written version of the military AI understanding Bessent described."
+        },
+        {
+          "when": "December",
+          "what": "OpenAI's broader rollout of the merged Chat and Work modes in ChatGPT, which share one usage allowance."
+        },
+        {
+          "when": "December",
+          "what": "Apple Intelligence's public release in China, with Alibaba's Qwen, is planned."
+        },
+        {
+          "when": "December",
+          "what": "Cochise County, Arizona, holds a public hearing on SpaceX's planned $50 billion AI campus."
+        },
+        {
+          "when": "Wed Dec 9",
+          "what": "Starbase city commission considers a property tax abatement for SpaceX's $24 billion supercomputing site."
+        },
+        {
+          "when": "Thu Dec 10",
+          "what": "Commerce Secretary Howard Lutnick testifies before Senate Banking; he has agreed to appear."
+        },
+        {
+          "when": "Mon Dec 14",
+          "what": "Oracle reports fiscal Q2 results, its first since the $20 billion raise."
+        },
+        {
+          "when": "Tue Dec 15",
+          "what": "Isovalent and Cisco's technical deep-dive webinar on Shirudo."
+        },
+        {
+          "when": "Thu Dec 17",
+          "what": "Statements of interest due for Canada's expanded AI Compute Access Fund; invited full applications due Jan 4, 2027."
+        },
+        {
+          "when": "Mid-Dec",
+          "what": "Microsoft's MAI Cyber 2 Flash starts rolling out automatically to eligible Microsoft security customers."
+        },
+        {
+          "when": "Jan 1, 2027",
+          "what": "Anthropic's shorter disclosure timelines take effect: 30 days for high and critical flaws its AI finds, 45 for others."
+        },
+        {
+          "when": "Jan 1, 2027",
+          "what": "Gemini 3.8 Flash's promotional price ends; it rises to Hydrogen's $1.50 / $7.50 per million tokens."
+        },
+        {
+          "when": "Feb 2, 2027",
+          "what": "Google Project Zero moves from 90-day to 60-day disclosure (30 days from Jan 3, 2028)."
+        },
+        {
+          "when": "Early 2027",
+          "what": "Cursor's and Fireworks AI's incident investigations continue; Sierra says Poppy's draft 1.0 spec may still get backward-incompatible fixes."
+        },
+        {
+          "when": "Open",
+          "what": "California v. OpenAI in San Francisco Superior Court; OpenAI's response and first hearing date not yet set."
+        },
+        {
+          "when": "Jul 19, 2027",
+          "what": "Trial in Apple v. Liu (N.D. Cal.), now with OpenAI's counterclaims; Apple's preliminary injunction request is pending before then."
+        },
+        {
+          "when": "Open",
+          "what": "Trajectory Labs' misalignment testing stays paused (since Nov 2) until it completes risk assessments and leadership sign-off; no restart date given."
+        },
+        {
+          "when": "Ongoing",
+          "what": "Microsoft's investigation of the agent-framework compromise. The GitHub repository and ONNX Runtime remained offline in Wednesday's reports, with no public explanation; SafeDep flagged a PyPI maintainer account created the day of the attack, though its role is unconfirmed."
+        },
+        {
+          "when": "Ongoing",
+          "what": "Fixed Java4Shell builds from Red Hat, Eclipse Temurin, and Microsoft, and any addition of the flaw to CISA's known-exploited list."
+        },
+        {
+          "when": "January 2027",
+          "what": "Sen. Hassan's Homeland Security Committee plans an early hearing on AI risks after the GAO's chatbot report. The US-China trade truce also runs to January."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Gemini's split History and AI training controls roll out globally, with about two months' retention for history-off chats."
+        },
+        {
+          "when": "Feb to Apr 2027",
+          "what": "Palo Alto Networks expects to close its $4.5 billion Applied Compute deal in its fiscal third quarter, pending regulatory clearance."
+        },
+        {
+          "when": "By 2028",
+          "what": "CCW states' deadline to 'elaborate' an instrument on lethal autonomous weapons; UN disarmament chief Nakamitsu urged work to start this week."
+        },
+        {
+          "when": "H2 CrowdStrike FY2028",
+          "what": "Expected close of CrowdStrike's $43.9 billion Zscaler deal, pending Zscaler shareholder and regulatory approval."
+        },
+        {
+          "when": "Q1 2027 or later",
+          "what": "Z.ai's 3-trillion-parameter GLM-5.5, per Reuters' unnamed sources; Moonshot's Kimi K4 could slip to mid-2027."
+        },
+        {
+          "when": "Q1 2027",
+          "what": "ElevenLabs plans to start its new funding round at a reported $33 billion valuation; some investors want a deal sooner."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether Google Play follows Apple in removing MiniMax's Talkie companion app."
+        },
+        {
+          "when": "Pending",
+          "what": "SAP's findings on the GitHub token theft: which repositories were touched, whether any altered code reached customers, and whether AI tools were used in the attack."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether SAP confirms the reported 10,000-plus job cuts, likely alongside talks with German labor councils; two of its six board members leave in March 2027."
+        },
+        {
+          "when": "Tue Dec 15",
+          "what": "Deadline for Kaggle's Humanity's First Exam competition for everyday questions models still get wrong."
+        },
+        {
+          "when": "By year end",
+          "what": "Japan's expert panel reviews the AI law amendment; the bill goes to the 2027 ordinary Diet session."
+        },
+        {
+          "when": "Feb 1, 2027",
+          "what": "Google's Workspace AI Tools Addendum takes effect; agents must use Workspace MCP servers or the CLI."
+        },
+        {
+          "when": "Apr 1, 2027",
+          "what": "Google begins billing and quota enforcement for the Workspace Scaled Tier."
+        },
+        {
+          "when": "Jan 10, 2027",
+          "what": "Written evidence deadline for the UK Business, Innovation, Science and Trade Committee's inquiry into AI adoption, safety and governance."
+        }
+      ]
+    },
+    {
       "id": "2026-11-29-pm",
       "date": "2026-11-29",
       "edition": "Afternoon",
