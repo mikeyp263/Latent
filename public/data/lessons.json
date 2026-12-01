@@ -3955,6 +3955,68 @@
         "Explain why a quantum attack on a post-quantum standard matters even though no large quantum computer exists.",
         "Because adversaries can record encrypted traffic now and decrypt it once large quantum computers exist, data that must stay secret for years depends on schemes that will resist them. A quantum attack on ML-KEM weakens that future protection, even though today's hybrid connections remain safe against current, classical attackers."
       ]
+    },
+    {
+      "id": "nw69",
+      "added": "2026-12-01",
+      "t": "Asymptotic vs. Concrete Security: When a Faster Attack Doesn't Matter",
+      "cards": [
+        "Complexity theory describes how an attack's cost **grows** as a problem gets bigger, ignoring constants. That is **asymptotic** analysis. A **galactic algorithm** wins asymptotically but only on inputs so large they never occur, so it changes theory without changing practice.",
+        "Real systems use **fixed parameter sets**. ML-KEM fixes the ring degree at 256 and buys extra security by raising the module rank (ML-KEM-512, 768, 1024). So an attack whose advantage grows with ring degree may do nothing at the sizes actually deployed. **Concrete security** asks the practical question: how many operations to break *this* parameter set? A scheme at 'security level 1' should take at least as much work as breaking AES-128.",
+        "That is why cryptographers react to new attacks with **security margins** rather than panic: move to higher parameter sets, combine schemes in **hybrid** mode, and keep **crypto-agility**, the ability to swap algorithms without rebuilding systems. A theoretical crack is a warning that the margin may shrink later, since attacks only improve."
+      ],
+      "terms": [
+        [
+          "Asymptotic complexity",
+          "How an algorithm's cost grows as input size goes to infinity, ignoring constant factors."
+        ],
+        [
+          "Galactic algorithm",
+          "One that is faster in theory but only on inputs too large to ever matter."
+        ],
+        [
+          "Concrete security",
+          "The actual number of operations needed to break a specific, deployed parameter set."
+        ],
+        [
+          "Parameter set",
+          "The fixed sizes (like ring degree and rank) a standard picks, such as ML-KEM-768."
+        ],
+        [
+          "Crypto-agility",
+          "Designing systems so a cryptographic algorithm can be replaced quickly if it weakens."
+        ]
+      ],
+      "qs": [
+        [
+          "A new quantum attack's advantage grows with ring degree, but ML-KEM fixes ring degree at 256. What's the likely practical effect today?",
+          "Little or none: the deployed parameters sit where the attack is still far too expensive",
+          "ML-KEM-1024 is now weaker than ML-KEM-512",
+          "All ML-KEM keys must be revoked immediately",
+          "The attack works only on classical computers",
+          "Asymptotic gains can leave fixed, real-world parameters untouched; concrete cost is what matters."
+        ],
+        [
+          "Reviewers advise moving from ML-KEM-512 to ML-KEM-1024 after a theoretical attack. Why?",
+          "It widens the security margin in case the attack improves",
+          "ML-KEM-512 has been broken in practice",
+          "Higher levels are faster",
+          "It removes the need for any quantum-safe migration",
+          "Larger parameters cost a bit more but leave more room if attacks get better."
+        ],
+        [
+          "What does crypto-agility buy a company?",
+          "The ability to swap in a new algorithm quickly if one weakens",
+          "Protection from all future attacks",
+          "Faster encryption on phones",
+          "A legal exemption from standards",
+          "Agility limits damage when the math underneath a scheme is called into question."
+        ]
+      ],
+      "ex": [
+        "Explain why a 'quasi-polynomial quantum attack' on lattices didn't break ML-KEM.",
+        "The attack is faster asymptotically, as the ring degree grows. ML-KEM fixes the ring degree at 256 and scales security through rank, which sits in the attack's exponent, so at the real parameter sets the attack costs far more than 2^1000 quantum operations, worse than older attacks. It's a theoretical warning that structured lattices may have less margin long term, which is why experts recommend higher security levels, hybrids and algorithm diversity."
+      ]
     }
   ]
 }
