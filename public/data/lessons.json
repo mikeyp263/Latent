@@ -4017,6 +4017,68 @@
         "Explain why a 'quasi-polynomial quantum attack' on lattices didn't break ML-KEM.",
         "The attack is faster asymptotically, as the ring degree grows. ML-KEM fixes the ring degree at 256 and scales security through rank, which sits in the attack's exponent, so at the real parameter sets the attack costs far more than 2^1000 quantum operations, worse than older attacks. It's a theoretical warning that structured lattices may have less margin long term, which is why experts recommend higher security levels, hybrids and algorithm diversity."
       ]
+    },
+    {
+      "id": "nw70",
+      "added": "2026-12-01",
+      "t": "Prefill vs. Decode: Why Inference Gets Split Across Chips",
+      "cards": [
+        "Answering a prompt has two phases. **Prefill** reads the whole prompt at once; every token can be processed in parallel, so it is **compute-bound**: limited by how much math the chip can do. **Decode** then writes the answer one token at a time, each step depending on the last.",
+        "Decode is **memory-bandwidth-bound**. For every new token, the chip must pull the model's active weights from memory, but does little math with them. So output speed depends on how fast weights move, not on raw FLOPS. That is why **time to first token** (mostly prefill) and **tokens per second** (decode) are reported separately.",
+        "This is why vendors now **disaggregate** inference: one pool of chips does prefill, another does decode. Decode chips that keep weights in fast **on-chip SRAM** instead of off-chip **HBM** can write much faster, the idea behind Amazon's Trainium3SR and earlier SRAM-heavy designs like Groq and Cerebras. The trade-off: SRAM is small and expensive, so huge models must be spread across many chips."
+      ],
+      "terms": [
+        [
+          "Prefill",
+          "Processing the full prompt in parallel before generating; limited by compute."
+        ],
+        [
+          "Decode",
+          "Generating output one token at a time; limited by memory bandwidth."
+        ],
+        [
+          "Memory-bandwidth-bound",
+          "Speed set by how fast data moves from memory, not by how fast the chip calculates."
+        ],
+        [
+          "Disaggregated inference",
+          "Running prefill and decode on separate hardware pools, each tuned for its phase."
+        ],
+        [
+          "SRAM vs HBM",
+          "SRAM is tiny, very fast memory on the chip; HBM is larger, slower memory stacked beside it."
+        ]
+      ],
+      "qs": [
+        [
+          "A chatbot takes 2 seconds to start answering a very long prompt, then streams quickly. Which phase causes the delay?",
+          "Prefill, processing the long prompt",
+          "Decode, writing the answer",
+          "Tokenization",
+          "Network latency only",
+          "Long prompts make prefill heavy; streaming speed afterward is decode."
+        ],
+        [
+          "A chip doubles its FLOPS but keeps the same memory bandwidth. What happens to output tokens per second for a large model?",
+          "Little change, because decode is limited by memory bandwidth",
+          "It doubles",
+          "It halves",
+          "It depends on the prompt language",
+          "Decode waits on weights arriving from memory, so more math capacity barely helps."
+        ],
+        [
+          "Why do SRAM-based decode chips need many chips to run a 1.1T-parameter model?",
+          "Each chip holds only a small amount of SRAM, so weights must be spread across many",
+          "SRAM cannot store weights",
+          "Decode needs no weights",
+          "Open-weight licenses require it",
+          "Fast on-chip memory is tiny, so big models are sharded across lots of chips."
+        ]
+      ],
+      "ex": [
+        "Explain why AWS split Ergo's inference between Trainium3 and a separate system.",
+        "Reading the prompt (prefill) is parallel math that suits a general accelerator like Trainium3. Writing the answer (decode) goes one token at a time and is limited by how fast weights come out of memory. Putting the weights in on-chip memory next to the compute removes that bottleneck, so a separate decode system can generate much faster, which is where AWS's roughly 5x speedup claim comes from."
+      ]
     }
   ]
 }
