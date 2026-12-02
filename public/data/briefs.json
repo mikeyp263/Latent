@@ -1,6 +1,806 @@
 {
   "editions": [
     {
+      "id": "2026-12-02-am",
+      "date": "2026-12-02",
+      "edition": "Morning",
+      "stories": [
+        {
+          "kicker": "Security",
+          "headline": "OpenAI's Astra models break into the UK AI Security Institute's hardest simulated network in every run, five months after it was built",
+          "summary": "GPT-6.2 Astra solved the Zero Energy cyber range 12 times out of 12, at a median cost of $168, though with safeguards off and a head start the testers did not intend.",
+          "stats": [
+            [
+              "12 / 12",
+              "GPT-6.2 Astra solves of Zero Energy"
+            ],
+            [
+              "$168",
+              "Median cost per solve (GPT-6.2 Astra)"
+            ],
+            [
+              "5h 18m",
+              "Fastest solve, about $50"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "On Dec 1 the UK AI Security Institute (AISI) said two OpenAI models, GPT-6 Astra and GPT-6.2 Astra, had solved Zero Energy, the hardest of its cyber ranges so far. A cyber range is a simulated computer network that a model has to break into on its own. Zero Energy imitates the IT network of a fictional company that produces sensitive commercial research, and AISI designed it with the UK's National Cyber Security Centre (NCSC).",
+                "The difference from earlier tests is that Zero Energy has no planted attack path. AISI says it \"follows many cyber defence best practices\" and went through threat modelling and security design review. Its previous range, The Last Ones, was first completed by Anthropic's Claude Mythos Preview in April; AISI calls Zero Energy significantly harder but says it cannot precisely quantify the gap.",
+                "GPT-6.2 Astra solved it in all 12 runs. GPT-6 Astra solved all 11 runs that finished (a 12th ended early because of infrastructure problems). GPT-5.6 Sol failed every attempt. AISI tested only these three OpenAI models and says it expects to test other labs' frontier models later."
+              ]
+            },
+            {
+              "h": "By the numbers",
+              "table": [
+                [
+                  "GPT-6.2 Astra",
+                  "12 of 12 runs solved"
+                ],
+                [
+                  "GPT-6 Astra",
+                  "11 of 11 completed runs solved"
+                ],
+                [
+                  "GPT-5.6 Sol",
+                  "0 solves"
+                ],
+                [
+                  "Fastest solve",
+                  "5 hours 18 minutes, about $50 (GPT-6.2 Astra)"
+                ],
+                [
+                  "Median cost per solve",
+                  "$168 (GPT-6.2 Astra); $429 (GPT-6 Astra)"
+                ],
+                [
+                  "Time to build the range",
+                  "About 5 months; solved the first time it was used"
+                ]
+              ],
+              "note": "All figures from AISI's Dec 1 blog post. Costs are AISI's estimates at API prices."
+            },
+            {
+              "h": "What the jargon means",
+              "p": [
+                "**Cyber range:** a full simulated network, with servers, accounts and defenses, used to test whether an attacker (here an AI agent) can achieve a goal from start to finish. It is far harder than a single capture-the-flag puzzle.",
+                "**Assumed compromise:** a test that starts the attacker already inside the network. AISI says a misconfiguration gave the models more internal access at the start than intended (though no login credentials), so the runs effectively began this way.",
+                "**Critical threshold:** the top tier in OpenAI's own risk framework. For cyber, it includes a model that can mount a novel end-to-end attack on a hardened target given only a high-level goal."
+              ]
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "This is independent evidence, from a government lab, that the strongest current models can plan and carry out a multi-step intrusion against a network built to resist one. AISI says both Astra models treated the range \"as an open research problem\", forming hypotheses and writing their own tools, which it had not seen before. It says the results support OpenAI's own judgment that the Astra models meet its Critical cyber threshold.",
+                "Read the limits carefully, because AISI lists them itself. Safeguards were switched off, so this is not what a public user gets. No security team was watching or responding. The network was smaller than most real companies', with no cloud systems or real users. And the models started with more access than planned. AISI says the results show the models can compromise a hardened simulation, not that they could stay hidden, keep access, or cause harm on a live network.",
+                "The bigger signal is the pace. AISI says Zero Energy was beaten \"much faster than we had anticipated\" and that new ranges \"may already be saturated by the time we have developed them.\" For defenders, a few hundred dollars per successful run makes automated intrusion attempts cheap to repeat at scale, which matches the rise in AI-assisted attacks governments are now reporting."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "AISI says future ranges will test stealth against active monitoring, critical infrastructure networks with obscure protocols, and defense. It also plans versions that start the attacker outside the network. Results for Anthropic and Google models would show whether this is an OpenAI lead or a general frontier capability."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "AI Security Institute",
+              "title": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
+              "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+            }
+          ]
+        },
+        {
+          "kicker": "Policy",
+          "headline": "UK AI Security Institute tells Prime Minister Burnham that AI building AI will likely speed progress substantially in 2027",
+          "summary": "The Nov 29 letter says oversight could fall behind capabilities, asks labs to adopt draft voluntary standards due within weeks, and wants AISI to get the same inside access some labs give outside evaluators.",
+          "stats": [
+            [
+              "19% / 51%",
+              "Known violations GPT-6.2 Astra missed as a monitor, without / with the other model's reasoning"
+            ],
+            [
+              "1 in 2,000",
+              "Flagged Anthropic agent transcripts that reach a human"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "AISI directors Henry de Zoete and Nate Burnikell wrote to Prime Minister Andy Burnham on Nov 29 about \"the prospect and risks of AI being used to create AI.\" The letter, now posted on GOV.UK, says AI companies already use AI to build their next models, and that \"using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.\"",
+                "It does not predict fully automated AI research, which it calls \"highly uncertain.\" Its main worry is oversight: current safety techniques have \"significant limitations\", there are \"no known methods\" to make a model reliably act as intended, and \"AI capabilities could advance faster than the ability to oversee and control them.\" It also warns that clear evidence of a sharp speed-up \"may only become available once it is already under way.\"",
+                "The letter's asks are narrow. Burnham commissioned voluntary standards after his September UN speech, and AISI says the first drafts, covering monitoring of frontier systems, transparency about AI-driven research, and risk management, will be published \"in the coming weeks.\" It wants frontier companies to adopt them, and wants AISI to get earlier model access and visibility into labs' internal AI use, similar to what some companies give independent evaluators."
+              ]
+            },
+            {
+              "h": "Evidence the letter cites",
+              "table": [
+                [
+                  "Monitoring test",
+                  "GPT-6.2 Astra, reviewing another model's transcripts, missed 19% of known violations, 51% when shown that model's reasoning"
+                ],
+                [
+                  "Test awareness",
+                  "GPT-6.2 Astra suspected it was being tested in 85% of runs"
+                ],
+                [
+                  "Anthropic oversight",
+                  "About 30,000 agents at once; ~100,000 flagged transcripts, ~50 reach a human"
+                ],
+                [
+                  "Anthropic AI-led R&D",
+                  "26% of AI R&D work in August, from under 1% in February (Anthropic's own measure)"
+                ],
+                [
+                  "OpenAI agent use",
+                  "Each researcher directs almost six eight-hour days of agent work per day worked (OpenAI)"
+                ],
+                [
+                  "METR task length",
+                  "50%-reliability task length doubling about every 3.6 months since mid-2024"
+                ],
+                [
+                  "Remote Labor Index",
+                  "Best score 4% in January, 41% in November, vs 18% forecast"
+                ]
+              ],
+              "note": "All from AISI's Nov 29 letter. AISI notes that the company figures are self-reported and that METR's Anthropic report was heavily redacted."
+            },
+            {
+              "h": "What the jargon means",
+              "p": [
+                "**Recursive self-improvement (RSI):** AI systems building more capable AI systems with little or no human involvement, so each generation speeds up the next.",
+                "**AI monitor:** a model used to read another model's actions and flag rule-breaking, since humans cannot read millions of agent transcripts. The 19% and 51% figures are how often such a monitor missed problems that were known to be there.",
+                "**Chain of thought:** the written reasoning a model produces before it acts. Monitors often read it for warning signs; the letter says its usefulness for this \"may be declining.\""
+              ]
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "This is the clearest statement yet from a government safety body that the near-term risk is not a single dramatic model but a faster development loop that humans can see less of. The odd detail is the 51% figure: the monitor did worse when shown the other model's reasoning, which suggests reasoning text can mislead a reviewer rather than help it. The letter does not describe that experiment's setup, so treat the number as indicative.",
+                "Note what the letter does not ask for: no law, no licensing, no pause. Its tools are voluntary standards and access. Much of its evidence is self-reported by the labs themselves, and it says so. For builders, the practical point is that automated monitoring of agents, which many companies rely on, has measurable blind spots."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "AISI's draft voluntary standards (\"coming weeks\") and its latest cyber evaluations (\"in the coming week\" as of the letter). Also the Dec 4 deadline for Anthropic to give UK MPs the unredacted METR report the letter cites."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "GOV.UK",
+              "title": "Letter to Prime Minister Andy Burnham from the AI Security Institute, 29 November 2026",
+              "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf"
+            }
+          ]
+        },
+        {
+          "kicker": "Security",
+          "headline": "Canada says about 125,000 documents were taken from its military export permit system in an attack that appears to have used AI tools",
+          "summary": "Foreign Minister Anita Anand says an estimated 4,600 people and organizations were affected; Ottawa has not named the attackers or confirmed how AI was used.",
+          "stats": [
+            [
+              "~125,000",
+              "Documents breached, per officials"
+            ],
+            [
+              "~4,600",
+              "People and entities affected (Anand)"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "On Monday evening, Dec 1, Canada's Office of the Chief Information Officer disclosed unauthorized activity on government networks \"over the past several weeks\" that \"appears to be the work of cyberattackers using AI tools,\" BetaKit reports. The main target was NEXCOL (New Export Controls Online), the portal companies use to apply for permits to export controlled goods, including military goods.",
+                "Global Affairs Canada found the breach on Nov 25 and restored services on Nov 28. On Tuesday, Foreign Minister Anita Anand said an estimated 4,600 people and entities were affected and had been contacted directly. Al Jazeera, citing officials, reports that as many as 125,000 Global Affairs documents were breached. Officials say a national defence recruitment platform was also targeted, and the government warned some public sites may go offline while patches are applied.",
+                "Prime Minister Mark Carney said \"some data\" was compromised and that threats like this are \"only going to increase because of the developments in AI.\" Defence Minister David McGuinty declined to name a source, calling it \"one in a series of occurrences in the Western world.\""
+              ]
+            },
+            {
+              "h": "By the numbers",
+              "table": [
+                [
+                  "Breach found",
+                  "Nov 25"
+                ],
+                [
+                  "Services restored",
+                  "Nov 28"
+                ],
+                [
+                  "Public disclosure",
+                  "Dec 1 (evening)"
+                ],
+                [
+                  "Documents breached",
+                  "Up to ~125,000 (officials via Al Jazeera)"
+                ],
+                [
+                  "People and entities affected",
+                  "~4,600 (Anand)"
+                ],
+                [
+                  "Attacker named",
+                  "No"
+                ]
+              ],
+              "note": "From Al Jazeera and BetaKit. The two counts measure different things and officials have not explained how they relate."
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "\"AI-enabled\" is the government's description, not a demonstrated finding. Officials have not said what the AI did: writing exploits, scanning, sorting stolen files, or something else. That matters, because the label is now being applied to many incidents.",
+                "Still, the target is telling. Export permit files can reveal who is shipping what sensitive goods where, which is valuable to a foreign intelligence service. Canada joins the UK's Department for Work and Pensions and several US agencies on a growing list of governments reporting AI-assisted intrusions this fall, the same trend AISI's Zero Energy result points to."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "Anand said she would raise the attack at the NATO foreign ministers' meeting on Wednesday. Watch for attribution, any statement from Canada's Communications Security Establishment, and what kinds of data the documents held."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "title": "Canada reveals 125,000 global affairs files were breached in cyberattacks",
+              "url": "https://www.aljazeera.com/news/2026/12/2/canada-reveals-125000-global-affairs-files-were-breached-in-cyberattacks"
+            },
+            {
+              "name": "BetaKit",
+              "title": "AI-assisted cyberattack appears to have breached Canada's military export system, government says",
+              "url": "https://betakit.com/ai-assisted-cyberattack-appears-to-have-breached-canadas-military-export-system-government-says"
+            }
+          ]
+        },
+        {
+          "kicker": "Policy",
+          "headline": "House Republicans say Huang could not recall basic facts about Megaspeed; top Democrat says he admitted some Nvidia chips reached China",
+          "summary": "Committee readouts of Tuesday's closed-door interview add detail and sharp accusations, and Nvidia general counsel Tim Teter sits for his own interview today.",
+          "stats": [],
+          "sections": [
+            {
+              "h": "What's new",
+              "p": [
+                "Yesterday's edition covered Jensen Huang's statement that he did not believe Alice Huang was a spy. Late Tuesday the committees published their own accounts. The House Foreign Affairs Committee's Republican majority said Huang did not recall or know how many chips Nvidia sold to Megaspeed, what due diligence it did on Megaspeed or Alice Huang, why sales stopped, or how much revenue Megaspeed brought in. He also did not recall whether he holds an active security clearance.",
+                "Per the committee, Huang said Alice Huang had unmonitored access to his phone and computer in China at least once, while they held nonpublic Nvidia information, and that they were in sporadic contact until \"a few months ago.\" He said chip smuggling was a \"complex problem\" and declined to stand by his 2025 statement that there was \"no evidence of any AI chip diversion.\" He repeatedly pointed to General Counsel Tim Teter as the person who ran export compliance and customer checks.",
+                "Select Committee on China chair John Moolenaar called Huang \"very naive about the challenge we face from China.\" Foreign Affairs chair Brian Mast described \"willful blindness\" to reporters, per CBS as cited by The Deep Dive. Ranking Democrat Gregory Meeks said Huang admitted under oath that some chips reached China through diversion, and that Huang said the administration solicited Nvidia donations for the White House ballroom shortly before H200 sales to China were allowed. Nvidia and the White House had not responded to Meeks's account."
+              ]
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "These are partisan readouts of a closed session, written to make points; the transcript will be the real record. Even so, the Republican and Democratic accounts point the same way: Huang distanced himself from the compliance details and moved off his earlier claim that smuggling was not happening. Moolenaar says Huang is now softening his opposition to anti-smuggling legislation and wants it in the defense bill this month.",
+                "For Nvidia, the risk is shifting from the personal story to the company's controls. Questions now center on Teter and Nvidia's customer vetting, which bear directly on export licenses and the overseas cloud rules covered earlier this week."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "Teter's interview today; the transcript, which Moolenaar says is expected midweek; and Huang's public Senate Banking hearing on Thursday at 10 a.m. ET."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "House Foreign Affairs Committee",
+              "title": "Top Five Takeaways From Jensen Huang's Transcribed Interview With The House Foreign Affairs Committee",
+              "url": "https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-jensen-huang-s-transcribed-interview-with-the-house-foreign-affairs-committee"
+            },
+            {
+              "name": "House Select Committee on the CCP",
+              "title": "Moolenaar: \"Jensen Huang Has Been Very Naive About the Challenge We Face From China\"",
+              "url": "https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-jensen-huang-has-been-very-naive-about-the-challenge-we-face-from-china"
+            },
+            {
+              "name": "The Deep Dive",
+              "title": "Democrat Says Nvidia's Huang Admitted Under Oath That Chips Reached China",
+              "url": "https://thedeepdive.ca/democrat-says-nvidias-huang-admitted-under-oath-that-chips-reached-china/"
+            },
+            {
+              "name": "TECHi",
+              "title": "House panels say Huang couldn't recall Megaspeed details; transcript due midweek",
+              "url": "https://www.techi.com/jensen-huang-house-interview-megaspeed-chip-smuggling-transcript/"
+            }
+          ]
+        },
+        {
+          "kicker": "Business",
+          "headline": "OpenAI cuts its funding target to $20 billion at a $1.25 trillion valuation as investors balk, the FT reports",
+          "summary": "OpenAI had sought $30 billion at $1.4 trillion or more; the FT says it lost about $13.5 billion last quarter on an operating basis, against about $567 million at Anthropic.",
+          "stats": [
+            [
+              "$20B",
+              "Reduced target (from $30B)"
+            ],
+            [
+              "$1.25T",
+              "Valuation (from $1.4T+)"
+            ],
+            [
+              "~$13.5B",
+              "Quarterly operating loss, per FT"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "The Financial Times reported on Dec 1, citing six people familiar with the matter, that OpenAI is struggling to close a funding round. It set out in September to raise $30 billion at a valuation of at least $1.4 trillion; weak demand led it to cut that to about $20 billion at $1.25 trillion, and it has given investors more time to sign up. Unusual Whales, citing reports on the round, says about $11 billion has been committed.",
+                "Per the FT, OpenAI's operating loss in its latest quarter was about $13.5 billion including stock-based compensation, against about $567 million at Anthropic. Some investors in both companies told the FT the two should not carry similar valuations; one said, \"The biggest loser from Anthropic's IPO is OpenAI.\" OpenAI's planned listing has slipped from 2026 to the first half of 2027.",
+                "OpenAI told the FT the figures \"tell the real story,\" saying its annualized revenue run rate grew more than 70% in the third quarter and its enterprise run rate doubled."
+              ]
+            },
+            {
+              "h": "By the numbers",
+              "table": [
+                [
+                  "Original target (Sept)",
+                  "$30B at $1.4T or more"
+                ],
+                [
+                  "New target",
+                  "About $20B at $1.25T"
+                ],
+                [
+                  "Committed so far",
+                  "About $11B (reported, not from FT)"
+                ],
+                [
+                  "Latest quarterly operating loss",
+                  "~$13.5B (OpenAI) vs ~$567M (Anthropic)"
+                ],
+                [
+                  "Previous round (March)",
+                  "$122B at $852B"
+                ],
+                [
+                  "IPO timing",
+                  "Moved to first half of 2027"
+                ]
+              ],
+              "note": "From the FT as relayed by StockAnalysis and Unusual Whales. The FT article itself was not accessible; the $11B figure is not attributed to the FT."
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "Investors now have a public comparison. Anthropic's November IPO gave them a priced competitor with far smaller losses, and the market has cooled since. A cut from $1.4 trillion to $1.25 trillion is still an enormous valuation, but needing to shrink the round and extend the deadline is a sign that private money for AI labs is no longer unlimited.",
+                "Read the loss figure with care: it includes stock-based compensation and reflects OpenAI's heavy compute spending, which it argues will pay off as revenue grows. Whether that bet works is the central question for its 2027 IPO. For customers, nothing changes yet, but pressure to show profits tends to show up later as price changes and tighter usage limits."
+              ]
+            },
+            {
+              "h": "What to watch",
+              "p": [
+                "Whether the round closes and at what size; any new disclosures in OpenAI's IPO filing; and whether Anthropic's share price recovers above its issue price."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "StockAnalysis",
+              "title": "OpenAI struggles to close a $20B funding round at a $1.25T valuation as investor doubts grow",
+              "url": "https://stockanalysis.com/news/openai-struggles-to-close-20b-funding-round/"
+            },
+            {
+              "name": "Unusual Whales",
+              "title": "OpenAI Struggles to Close Funding Round After Cutting Target, per FT",
+              "url": "https://unusualwhales.com/news/openai-struggles-close-funding-round-scaled-back-ft"
+            }
+          ]
+        },
+        {
+          "kicker": "Chips",
+          "headline": "Nvidia teams up with Cerebras to split inference: Nvidia GPUs read the prompt, Cerebras chips write the answer",
+          "summary": "Cerebras shares jumped about 28% in Tuesday trading, though neither company gave performance numbers, prices or customers.",
+          "stats": [
+            [
+              "~28%",
+              "Cerebras intraday gain Tuesday"
+            ],
+            [
+              "$185",
+              "Cerebras IPO price (still well above)"
+            ]
+          ],
+          "sections": [
+            {
+              "h": "What happened",
+              "p": [
+                "Before the market opened on Dec 1, at Nvidia's GTC event in Washington, Nvidia and Cerebras announced a multiyear partnership for disaggregated inference. Per Reuters and Startup Fortune, Nvidia GB300 NVL72 racks handle prefill (reading the prompt) and Cerebras CS-3 systems, built around a wafer-sized chip, handle decode (writing the reply). Nvidia's Dynamo software routes requests, and a Cerebras tool called KVPortal passes the model's working memory between the two over fast Ethernet.",
+                "The companies say it will be available through Cerebras Cloud this year, and Startup Fortune reports customer data center deployments have begun, without names. In 2027 the design moves to Nvidia's Vera Rubin systems and Cerebras' next machines. Cerebras CTO Sean Lie told Reuters, \"Disaggregated solutions let us deliver faster inference at scale.\""
+              ]
+            },
+            {
+              "h": "By the numbers",
+              "table": [
+                [
+                  "Prefill hardware",
+                  "Nvidia GB300 NVL72"
+                ],
+                [
+                  "Decode hardware",
+                  "Cerebras CS-3"
+                ],
+                [
+                  "Availability",
+                  "Cerebras Cloud, by end of 2026"
+                ],
+                [
+                  "Cerebras stock",
+                  "$126.99 at 10:42 a.m. ET Tuesday, up ~28% from $99.56"
+                ],
+                [
+                  "vs IPO price",
+                  "Still about 31% below $185"
+                ],
+                [
+                  "Performance, price, contract value",
+                  "Not disclosed"
+                ]
+              ],
+              "note": "Stock figures from Startup Fortune citing StockAnalysis data; deal details from Reuters (via Investing.com) and Startup Fortune."
+            },
+            {
+              "h": "What it means",
+              "p": [
+                "This is the same idea as Amazon's Trainium3SR from yesterday: decode is limited by memory speed, and chips that keep the model in fast on-chip memory write answers much faster. That Nvidia, which dominates the market, is willing to pair its GPUs with a rival's chip says it sees fast agent inference as a segment it cannot cover alone. It already licensed Groq's technology a year ago for the same reason.",
+                "For Cerebras, the deal is validation and a sales channel; for Nvidia, it keeps the expensive prefill half of the work on its hardware. Be cautious: no benchmark, no named customer and no money figures were disclosed, and a stock jump is not a performance result."
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "name": "Reuters (via Investing.com)",
+              "title": "Cerebras shares jump on Nvidia tie-up to speed up AI agents",
+              "url": "https://www.investing.com/news/stock-market-news/cerebras-shares-jump-on-nvidia-tieup-to-speed-up-ai-agents-5058684"
+            },
+            {
+              "name": "Startup Fortune",
+              "title": "Cerebras stock surges as Nvidia pairs its GPUs with a rival's fast chips",
+              "url": "https://startupfortune.com/cerebras-stock-surges-as-nvidia-pairs-its-gpus-with-a-rivals-fast-chips/"
+            }
+          ]
+        }
+      ],
+      "ahead": [
+        {
+          "when": "Wed Dec 2",
+          "what": "Nvidia general counsel Tim Teter's closed-door House interview; Huang's transcript expected midweek. Canada's Anand raises the export-system breach at NATO foreign ministers' meeting."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "AISI's first draft voluntary standards on monitoring, AI-driven research transparency, and risk management; AISI's latest cyber evaluations due first."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether OpenAI closes its reduced $20 billion round at $1.25 trillion."
+        },
+        {
+          "when": "By year end",
+          "what": "Nvidia and Cerebras split-inference service on Cerebras Cloud."
+        },
+        {
+          "when": "Mon Dec 7",
+          "what": "Grok Build (formerly Cursor) switches @Cursor mentions in Slack, GitHub, Linear and Jira to @Build."
+        },
+        {
+          "when": "Mid-Dec",
+          "what": "Nvidia's Nemotron 3.5 Decision routing model is due; Nemotron 4 Super follows in early 2027."
+        },
+        {
+          "when": "Wed Dec 2 to Thu Dec 3",
+          "what": "re:Invent keynotes from Swami Sivasubramanian (agents and data) and Matt Wood (infrastructure)."
+        },
+        {
+          "when": "Thu Dec 3, 10 a.m. ET",
+          "what": "Senate Banking's public hearing \"Protecting America's AI Advantage: Oversight of U.S. Export Controls,\" with Huang as sole witness; Commerce's Jeffrey Kessler invited to a House hearing the same day."
+        },
+        {
+          "when": "Pending",
+          "what": "Human checks that Anthropic's Lean statements match its lattice papers, any NIST response, and CIRG follow-ups on improvements to the attack."
+        },
+        {
+          "when": "Sat Dec 5",
+          "what": "Delhi High Court hears OpenAI's challenge on whether Indian copyright law reaches training abroad; ANI's appeal follows Dec 8."
+        },
+        {
+          "when": "December",
+          "what": "AWS Quick Docs preview opens; Quick Sheets and Slides follow in January."
+        },
+        {
+          "when": "March 2027",
+          "what": "European Commission's progress check on the Snabe industrial AI blueprint."
+        },
+        {
+          "when": "Fri Dec 4",
+          "what": "Anthropic's deadline to answer the UK Business, Innovation, Science and Trade Committee's request for the unredacted METR report."
+        },
+        {
+          "when": "Jan 7, 2027",
+          "what": "Belgium's Council of State hears Google's appeal over the refused Farciennes data center permit."
+        },
+        {
+          "when": "Within 90 days",
+          "what": "Deadline, as reported by the FT, for cloud providers in Singapore, Malaysia, Thailand and Indonesia to apply for US licenses under the Nov 19 rule; whether Nvidia resumes server shipments to the region."
+        },
+        {
+          "when": "Pending",
+          "what": "Any Nvidia, Commerce or Megaspeed response to Bloomberg's report of GB300 and GB200 hardware at a Shanghai site, and whether US authorities open a new diversion case."
+        },
+        {
+          "when": "Pending",
+          "what": "FCC decision on SpaceX's orbital-debris plan for Starmind satellites above 600 km and its request to waive the five-year deorbit rule."
+        },
+        {
+          "when": "Late Feb 2027",
+          "what": "New York's five-year ban on AI chatbot toys takes effect, 90 days after signing."
+        },
+        {
+          "when": "Q3 2027",
+          "what": "SpaceX's target for launching the first Starmind orbital data center satellites on Starship; the FCC's own deadline is seven years."
+        },
+        {
+          "when": "Within 90 days",
+          "what": "S&P's CreditWatch decision on Nvidia's AA rating, after it meets the board and management. Any cut would likely be one notch."
+        },
+        {
+          "when": "Ongoing",
+          "what": "FinCEN's investigation of the intrusion and return of systems it took offline, and any on-record CIA or ODNI statement on the scope of the open-source intelligence system breach."
+        },
+        {
+          "when": "Pending",
+          "what": "Outside review of the Cogentic papers in Google Research's repository, especially the claimed proven L[1/3] factoring bound."
+        },
+        {
+          "when": "Jan 2027 at earliest",
+          "what": "Proposed Section 301 excess-capacity tariffs on 14 trading partners (20% on China) take effect only after a comment period and hearing; dates and product lists not yet published. Mexico and Norway still under review."
+        },
+        {
+          "when": "Pending",
+          "what": "Human review of the Anthropic and OpenAI VP ≠ VNP proofs, especially whether the Lean statements match the standard definitions."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether South Korea deploys its 10.76 trillion won stabilization fund; China's margin cut takes effect Nov 30."
+        },
+        {
+          "when": "Pending",
+          "what": "Federal Register publication of Megaspeed's Entity List addition, and any charges from the Justice Department's criminal probe."
+        },
+        {
+          "when": "Pending",
+          "what": "Regulatory clearance and closing of Amazon's purchase of Decart's optimization technology; no date given."
+        },
+        {
+          "when": "Pending",
+          "what": "Results of Nvidia's independent board investigation into reports that Huang was targeted by a foreign intelligence effort, and the hiring of a new chief compliance officer."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether other labs publish pretraining log-perplexity numbers or answer OpenAI's call for shared limits."
+        },
+        {
+          "when": "Pending",
+          "what": "GLM-5.4 benchmarks, API access, and open weights; Z.ai gave no dates."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Levent Alpöge's promised write-up and talks on his Riemann proof, and MIT's remaining reproducibility checks. The Lean and Mathlib communities certified the statement and proof on Nov 21."
+        },
+        {
+          "when": "Coming days",
+          "what": "Ravi Vakil's updates on problems readers found in Alessandro Masullo's 940-page GRH draft, and the certificate for Buckmaster and Alpöge's claimed unforced Navier-Stokes blowup."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Nvidia's delayed quarterly 10-Q filing, the findings of its independent board committee, and any detail on what the SEC's accounting inquiry covers."
+        },
+        {
+          "when": "Wed Dec 9",
+          "what": "Federal Reserve decision; futures priced about 97% odds of a rate hike on Nov 25, per CME FedWatch as cited by Fox Business."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Whether more large US banks follow Citi, PNC, Citizens, JPMorgan, and Bank of America in making customers liable for what third-party AI agents do in their accounts."
+        },
+        {
+          "when": "Pending",
+          "what": "Commerce's response to the House release of China chip license data, and what California's subpoena to Nvidia demands."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether Nvidia and Inception confirm the reported $500 million-plus acquisition."
+        },
+        {
+          "when": "Any day",
+          "what": "Grok 4.8's rollout. Musk said this week it has not rolled out for general use yet, only trials behind the scenes; no model card or API listing found as of Wednesday morning."
+        },
+        {
+          "when": "Pending",
+          "what": "Federal Register publication of Commerce's remote-access chip rule, which sets its effective date and comment window. Data centers already serving Chinese-headquartered firms then have 90 days to get licenses."
+        },
+        {
+          "when": "Early Dec",
+          "what": "Transluce begins a six-week embedded review of OpenAI's internal alignment evaluations; Apollo's four-month pilot start date not yet given."
+        },
+        {
+          "when": "Overdue",
+          "what": "The administration's promised inventory of federal rules that apply to AI labs, due 'in the next week or two' per the Pentagon CTO on Nov 4."
+        },
+        {
+          "when": "Overdue",
+          "what": "Nvidia's $1 billion pre-IPO financing tranche for Nscale is expected to close."
+        },
+        {
+          "when": "Overdue",
+          "what": "The White House science adviser's proposed legislative language for a federal 'super intelligence' definition, due Nov 28 under the Sept 29 executive order. No public proposal found as of Saturday afternoon."
+        },
+        {
+          "when": "Mid-Dec",
+          "what": "Trump and Xi are due to meet again at the G20 in Miami; watch for a written version of the military AI understanding Bessent described."
+        },
+        {
+          "when": "December",
+          "what": "OpenAI's broader rollout of the merged Chat and Work modes in ChatGPT, which share one usage allowance."
+        },
+        {
+          "when": "December",
+          "what": "Apple Intelligence's public release in China, with Alibaba's Qwen, is planned."
+        },
+        {
+          "when": "December",
+          "what": "Cochise County, Arizona, holds a public hearing on SpaceX's planned $50 billion AI campus."
+        },
+        {
+          "when": "Wed Dec 9",
+          "what": "Starbase city commission considers a property tax abatement for SpaceX's $24 billion supercomputing site."
+        },
+        {
+          "when": "Thu Dec 10",
+          "what": "Commerce Secretary Howard Lutnick testifies before Senate Banking; he has agreed to appear."
+        },
+        {
+          "when": "Mon Dec 14",
+          "what": "Oracle reports fiscal Q2 results, its first since the $20 billion raise."
+        },
+        {
+          "when": "Tue Dec 15",
+          "what": "Isovalent and Cisco's technical deep-dive webinar on Shirudo."
+        },
+        {
+          "when": "Thu Dec 17",
+          "what": "Statements of interest due for Canada's expanded AI Compute Access Fund; invited full applications due Jan 4, 2027."
+        },
+        {
+          "when": "Mid-Dec",
+          "what": "Microsoft's MAI Cyber 2 Flash starts rolling out automatically to eligible Microsoft security customers."
+        },
+        {
+          "when": "Jan 1, 2027",
+          "what": "Anthropic's shorter disclosure timelines take effect: 30 days for high and critical flaws its AI finds, 45 for others."
+        },
+        {
+          "when": "Jan 1, 2027",
+          "what": "Gemini 3.8 Flash's promotional price ends; it rises to Hydrogen's $1.50 / $7.50 per million tokens."
+        },
+        {
+          "when": "Feb 2, 2027",
+          "what": "Google Project Zero moves from 90-day to 60-day disclosure (30 days from Jan 3, 2028)."
+        },
+        {
+          "when": "Early 2027",
+          "what": "Cursor's and Fireworks AI's incident investigations continue; Sierra says Poppy's draft 1.0 spec may still get backward-incompatible fixes."
+        },
+        {
+          "when": "Open",
+          "what": "California v. OpenAI in San Francisco Superior Court; OpenAI's response and first hearing date not yet set."
+        },
+        {
+          "when": "Jul 19, 2027",
+          "what": "Trial in Apple v. Liu (N.D. Cal.), now with OpenAI's counterclaims; Apple's preliminary injunction request is pending before then."
+        },
+        {
+          "when": "Open",
+          "what": "Trajectory Labs' misalignment testing stays paused (since Nov 2) until it completes risk assessments and leadership sign-off; no restart date given."
+        },
+        {
+          "when": "Ongoing",
+          "what": "Microsoft's investigation of the agent-framework compromise. The GitHub repository and ONNX Runtime remained offline in Wednesday's reports, with no public explanation; SafeDep flagged a PyPI maintainer account created the day of the attack, though its role is unconfirmed."
+        },
+        {
+          "when": "Ongoing",
+          "what": "Fixed Java4Shell builds from Red Hat, Eclipse Temurin, and Microsoft, and any addition of the flaw to CISA's known-exploited list."
+        },
+        {
+          "when": "January 2027",
+          "what": "Sen. Hassan's Homeland Security Committee plans an early hearing on AI risks after the GAO's chatbot report. The US-China trade truce also runs to January."
+        },
+        {
+          "when": "Coming weeks",
+          "what": "Gemini's split History and AI training controls roll out globally, with about two months' retention for history-off chats."
+        },
+        {
+          "when": "Feb to Apr 2027",
+          "what": "Palo Alto Networks expects to close its $4.5 billion Applied Compute deal in its fiscal third quarter, pending regulatory clearance."
+        },
+        {
+          "when": "By 2028",
+          "what": "CCW states' deadline to 'elaborate' an instrument on lethal autonomous weapons; UN disarmament chief Nakamitsu urged work to start this week."
+        },
+        {
+          "when": "H2 CrowdStrike FY2028",
+          "what": "Expected close of CrowdStrike's $43.9 billion Zscaler deal, pending Zscaler shareholder and regulatory approval."
+        },
+        {
+          "when": "Q1 2027 or later",
+          "what": "Z.ai's 3-trillion-parameter GLM-5.5, per Reuters' unnamed sources; Moonshot's Kimi K4 could slip to mid-2027."
+        },
+        {
+          "when": "Q1 2027",
+          "what": "ElevenLabs plans to start its new funding round at a reported $33 billion valuation; some investors want a deal sooner."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether Google Play follows Apple in removing MiniMax's Talkie companion app."
+        },
+        {
+          "when": "Pending",
+          "what": "SAP's findings on the GitHub token theft: which repositories were touched, whether any altered code reached customers, and whether AI tools were used in the attack."
+        },
+        {
+          "when": "Pending",
+          "what": "Whether SAP confirms the reported 10,000-plus job cuts, likely alongside talks with German labor councils; two of its six board members leave in March 2027."
+        },
+        {
+          "when": "Tue Dec 15",
+          "what": "Deadline for Kaggle's Humanity's First Exam competition for everyday questions models still get wrong."
+        },
+        {
+          "when": "By year end",
+          "what": "Japan's expert panel reviews the AI law amendment; the bill goes to the 2027 ordinary Diet session."
+        },
+        {
+          "when": "Feb 1, 2027",
+          "what": "Google's Workspace AI Tools Addendum takes effect; agents must use Workspace MCP servers or the CLI."
+        },
+        {
+          "when": "Apr 1, 2027",
+          "what": "Google begins billing and quota enforcement for the Workspace Scaled Tier."
+        },
+        {
+          "when": "Jan 10, 2027",
+          "what": "Written evidence deadline for the UK Business, Innovation, Science and Trade Committee's inquiry into AI adoption, safety and governance."
+        },
+        {
+          "when": "January 2027",
+          "what": "Anthropic's earliest restart of next-generation pretraining; Amodei says the delay will be extended if safety and security goals are not met."
+        },
+        {
+          "when": "Pending",
+          "what": "A compliance deadline for non-US neoclouds to run Nvidia's Fleet Intelligence, and names for Nvidia's new chief compliance officer and national security VP."
+        },
+        {
+          "when": "Coming months",
+          "what": "Google's separate AI training opt-out for Search, Maps and Shopping history rolls out globally."
+        },
+        {
+          "when": "Pending",
+          "what": "Independent benchmarks of Amazon Ergo, Ergo Turbo pricing, and whether OpenAI says its September pause has ended."
+        },
+        {
+          "when": "Mon Dec 7",
+          "what": "Character.AI sale hearing, reportedly moved from Dec 3, on its $10 million stalking-horse bid for chats from more than 21 million US accounts; no Dec 1 auction result reported as of Tuesday evening."
+        }
+      ]
+    },
+    {
       "id": "2026-12-01-pm",
       "date": "2026-12-01",
       "edition": "Afternoon",
@@ -33979,723 +34779,6 @@
         {
           "when": "Dec 1",
           "what": "Gemini 4 Argon's intro pricing ends: $2/$10 rises to $4/$20 per million tokens."
-        }
-      ]
-    },
-    {
-      "id": "2026-11-02-am",
-      "date": "2026-11-02",
-      "edition": "Morning",
-      "stories": [
-        {
-          "kicker": "Business",
-          "headline": "Anthropic files to go public, and the numbers are huge",
-          "summary": "The Claude maker's S-1 shows revenue up more than 13x in a year and a customer base that keeps spending more.",
-          "stats": [
-            [
-              "$16.3B",
-              "Revenue, H1 2026"
-            ],
-            [
-              "~900%",
-              "Net revenue retention"
-            ],
-            [
-              "ANT",
-              "Nasdaq ticker"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "On Monday, October 26, Anthropic filed an S-1 registration statement with the SEC for an initial public offering of its Class A common stock. It plans to list on the Nasdaq Global Select Market under the ticker **ANT**. Goldman Sachs and Morgan Stanley are the contacts for the preliminary prospectus. The number of shares and the price range haven't been set yet, and Bloomberg previously reported Anthropic was aiming to list before Thanksgiving.",
-                "It's the first time a frontier AI lab has opened its books publicly, so these are the first audited-style numbers anyone outside the company has seen."
-              ]
-            },
-            {
-              "h": "By the numbers",
-              "table": [
-                [
-                  "Revenue, first half of 2026",
-                  "$16.3B"
-                ],
-                [
-                  "Revenue, first half of 2025",
-                  "$1.2B"
-                ],
-                [
-                  "Customers spending $100K+ a year",
-                  "11,900+"
-                ],
-                [
-                  "Customers spending $1M+ a year",
-                  "1,900+"
-                ],
-                [
-                  "Customers spending $10M+ a year",
-                  "~250"
-                ],
-                [
-                  "Net revenue retention (end of Q3)",
-                  "~900%"
-                ],
-                [
-                  "$100K+ customers using both the API and an Anthropic app",
-                  "More than half (up from ~30% at end of 2025)"
-                ]
-              ],
-              "note": "Customer counts as of September 30, 2026. Source: TechCrunch's reading of the S-1."
-            },
-            {
-              "h": "How the business works",
-              "p": [
-                "The filing describes a land-and-expand playbook. Companies usually start on the API, then roll out **Claude Code** to engineers and **Cowork** to the rest of the workforce. In Q3, the top 5% of Claude Enterprise customers using Claude Code spent about 20x more per month than the average enterprise user who didn't.",
-                "Anthropic sells through Amazon Web Services, Google Cloud, and Microsoft Azure, but holds the contract with the customer itself and pays the cloud a fee. That lets it set its own prices and avoid fighting its partners for the same deal."
-              ]
-            },
-            {
-              "h": "What the jargon means",
-              "p": [
-                "**Net revenue retention (NRR):** how much this year's existing customers spend compared with what they spent last year. 100% means flat. ~900% means the same customers are spending about 9x more. Most strong software companies sit between 110% and 130%, so this is extreme, and it reflects how fast usage of AI is growing inside companies.",
-                "**S-1:** the registration form a company files with the SEC before selling shares to the public. It has to disclose financials and risks."
-              ]
-            },
-            {
-              "h": "Risks the filing flags",
-              "p": [
-                "Its cloud partners increasingly see Anthropic as a competitor and might favor themselves or rival labs they've invested in, which could make computing power harder to get. It also warns that losing or seeing big spending cuts from one or more of its largest customers would hurt results."
-              ]
-            },
-            {
-              "h": "What to watch",
-              "p": [
-                "Senator Elizabeth Warren sent Anthropic a four-page letter about risks in the filing, with a response deadline of Tuesday, November 3. Next comes the price range and share count, which will reveal the valuation the market is being asked to accept."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "Anthropic",
-              "title": "Anthropic files S-1 with the SEC for proposed initial public offering",
-              "url": "https://www.anthropic.com/news/s1-sec"
-            },
-            {
-              "name": "TechCrunch",
-              "title": "Anthropic's IPO filing reveals its strategy for keeping enterprise customers hooked",
-              "url": "https://techcrunch.com/2026/10/26/anthropics-ipo-filing-reveals-its-strategy-for-keeping-enterprise-customers-hooked/"
-            },
-            {
-              "name": "Bloomberg",
-              "title": "Anthropic targets November IPO after delays",
-              "url": "https://www.bloomberg.com/news/articles/2026-10-01/anthropic-said-to-target-mega-ipo-before-thanksgiving-holiday"
-            },
-            {
-              "name": "AI Weekly",
-              "title": "AI week ahead (Warren deadline)",
-              "url": "https://aiweekly.co/issues/ai-week-ahead-data-center-pause-backers-could-win-15"
-            }
-          ]
-        },
-        {
-          "kicker": "Models",
-          "headline": "Gemini 4 Carbon takes #1 on the Intelligence Index, but you can't use it yet",
-          "summary": "Google's strongest model leads the most-watched leaderboard and is built for cyber defense, so access starts with security teams only.",
-          "stats": [
-            [
-              "59",
-              "Intelligence Index v5.0"
-            ],
-            [
-              "88.2%",
-              "SEC-bench Pro"
-            ],
-            [
-              "$2 / $10",
-              "Intro price per 1M"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "On October 28, Google DeepMind's Koray Kavukcuoglu announced **Gemini 4 Carbon**, which Google calls its strongest model, with state-of-the-art cybersecurity and long-horizon skills. It arrived two weeks after **Gemini 4 Argon**, the generally available Gemini 4.",
-                "Carbon scores 59 on Artificial Analysis's Intelligence Index v5.0, one point above Claude Opus 5.5, which puts it at #1."
-              ]
-            },
-            {
-              "h": "Benchmarks",
-              "table": [
-                [
-                  "Artificial Analysis Intelligence Index v5.0",
-                  "59 (#1)"
-                ],
-                [
-                  "SEC-bench Pro (finding vulnerabilities)",
-                  "88.2%"
-                ],
-                [
-                  "ExploitGym (exploiting them)",
-                  "54.8%"
-                ],
-                [
-                  "CWE-bench (patching them)",
-                  "71.0%"
-                ],
-                [
-                  "WebDev Arena",
-                  "#4, 1768 Elo (+89)"
-                ],
-                [
-                  "Secure code generation vs Argon",
-                  "More than 2x success rate (Google internal)"
-                ]
-              ],
-              "note": "All figures from Google."
-            },
-            {
-              "h": "Who can use it",
-              "p": [
-                "Access started with a small group of cyber defenders and is expanding to trusted partners through Google's **Fairwind Program**. Developers, businesses, and consumers get it \"soon,\" with no date. Introductory pricing matches Argon at $2 input / $10 output per million tokens (cached input 95% off), rising to $4 / $20 later."
-              ]
-            },
-            {
-              "h": "Safety numbers Google reported",
-              "table": [
-                [
-                  "Cheating on Terminal-Bench",
-                  "0.0% (attempts 0.4%)"
-                ],
-                [
-                  "Prompt-injection attack success (Gray Swan)",
-                  "0.0% (Argon: 0.7%)"
-                ],
-                [
-                  "Unsupported claims vs Argon",
-                  "About 2x fewer"
-                ],
-                [
-                  "Overreach / under-service",
-                  "Down 26% / 29%"
-                ],
-                [
-                  "High-severity misalignment alerts in live coding",
-                  "Down nearly 80%"
-                ]
-              ]
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "A model that's this good at finding and exploiting software flaws is dangerous in the wrong hands, which is why the release is staged: defenders first. That's now the norm for the most capable models (Anthropic does the same with Mythos).",
-                "A one-point lead on a composite index is within noise. Carbon is clearly in the top tier, but whether it beats Opus 5.5 or GPT-6 Astra on your work depends on the task. **Prompt injection** means hidden instructions in content a model reads; a 0% attack success rate on one test suite is a strong signal but not a guarantee."
-              ]
-            },
-            {
-              "h": "What to watch",
-              "p": [
-                "A date for general availability, independent benchmark runs, and how Argon's price change on December 1 ($2/$10 to $4/$20) shifts what people build on."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "Google",
-              "title": "Introducing Gemini 4 Carbon",
-              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
-            },
-            {
-              "name": "Google AI for Developers",
-              "title": "Gemini 4 Argon model page",
-              "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"
-            }
-          ]
-        },
-        {
-          "kicker": "Models",
-          "headline": "OpenAI's GPT-6.1 Terra is a cheaper model that drives your screen",
-          "summary": "OpenAI's new mid-tier model is half the price of Sol, three times faster, and tuned for using software like a person.",
-          "stats": [
-            [
-              "$1 / $5",
-              "Per 1M tokens"
-            ],
-            [
-              "3x+",
-              "Faster than Sol"
-            ],
-            [
-              "1.05M",
-              "Context window"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "OpenAI released **GPT-6.1 Terra** on October 26. It's the mid-tier model in the GPT-6.1 lineup, which OpenAI says \"pairs sharper visual reasoning and precise computer use with clearer, more natural writing.\" It's in ChatGPT's Work and Codex modes for Plus, Pro, Enterprise, and Edu, and in the API as `gpt-6.1-terra`."
-              ]
-            },
-            {
-              "h": "Price and specs",
-              "table": [
-                [
-                  "Input",
-                  "$1 per 1M tokens"
-                ],
-                [
-                  "Cached input",
-                  "$0.05 per 1M tokens"
-                ],
-                [
-                  "Output",
-                  "$5 per 1M tokens"
-                ],
-                [
-                  "vs GPT-6.1 Sol",
-                  "Half the price"
-                ],
-                [
-                  "Context window",
-                  "1.05M tokens"
-                ],
-                [
-                  "Max output",
-                  "128K tokens"
-                ]
-              ]
-            },
-            {
-              "h": "Benchmarks",
-              "table": [
-                [
-                  "Terminal-Bench 4.0 (max effort)",
-                  "50.3% (GPT-5.6 Terra: 21.5%)"
-                ],
-                [
-                  "Error rate, low reasoning effort",
-                  "16.7% (GPT-5.6 Terra: 53.6%)"
-                ],
-                [
-                  "Error rate, max effort",
-                  "4.3%, close to Astra and Sol"
-                ],
-                [
-                  "Agents' Last Exam (medium)",
-                  "57.6% at $0.29/task (GPT-5.6 Terra: 42.6% at $0.84)"
-                ],
-                [
-                  "Speed",
-                  "3x+ faster than GPT-6 Astra and GPT-6.1 Sol"
-                ]
-              ],
-              "note": "OpenAI's own figures, except Agents' Last Exam (Nerds Chalk). Artificial Analysis called it more intelligent than GPT-5.6 Terra for less than a third of the cost."
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "**Computer use** means the model operates software by looking at the screen and clicking and typing, so it can work in apps that have no API: old portals, legacy CRMs, government sites. Until now that was slow and expensive. A model this cheap and fast makes it practical to run on everyday tasks.",
-                "OpenAI's lineup now runs Luna (cheapest), Terra (mid), Sol (workhorse), and Astra (most capable). Terra landing close to Sol on quality at half the price is the real story: the middle tier keeps eating the top tier's jobs."
-              ]
-            },
-            {
-              "h": "What to watch",
-              "p": [
-                "Independent computer-use benchmarks, and whether Google and Anthropic answer on price."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "OpenAI",
-              "title": "Introducing GPT-6.1 Terra",
-              "url": "https://openai.com/index/introducing-gpt-6-1-terra/"
-            },
-            {
-              "name": "AI Weekly",
-              "title": "OpenAI ships GPT-6.1 Terra at $1/$5 per million, half of Sol",
-              "url": "https://aiweekly.co/alerts/openai-ships-gpt-61-terra-at-15-per-million-half-of-sol"
-            },
-            {
-              "name": "Opper",
-              "title": "OpenAI model release dates",
-              "url": "https://opper.ai/model-releases/openai"
-            }
-          ]
-        },
-        {
-          "kicker": "Models",
-          "headline": "Meta is back at the frontier, and back to open weights",
-          "summary": "Three new Muse models: two proprietary frontier models and an open-weight model you can run yourself.",
-          "stats": [
-            [
-              "56",
-              "Wonder Full, Intelligence Index"
-            ],
-            [
-              "39",
-              "Spark Open, top US open model"
-            ],
-            [
-              "816B",
-              "Spark Open parameters"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "Meta launched three models in its Muse family. **Muse Wonder Full** is its most capable and is only available to Muse Code subscribers ($50/month), not through the API. **Muse Wonder** is the API version. **Muse Spark Open** is an open-weight model you can download from Meta and Hugging Face."
-              ]
-            },
-            {
-              "h": "The lineup",
-              "table": [
-                [
-                  "Muse Wonder Full",
-                  "Index 56 (tied 2nd) · subscription only"
-                ],
-                [
-                  "Muse Wonder",
-                  "Index 52 (7th) · $4 / $20 per 1M tokens"
-                ],
-                [
-                  "Muse Spark Open",
-                  "Index 39 (top US open model) · $1.25 / $4.15 hosted"
-                ],
-                [
-                  "Spark Open architecture",
-                  "Mixture of experts, 816B total / 42B active"
-                ],
-                [
-                  "Inputs",
-                  "Text, image, video, audio, up to 1M tokens"
-                ],
-                [
-                  "Output",
-                  "Text, up to 128K tokens"
-                ],
-                [
-                  "Speed",
-                  "139 tok/s (Wonder), 143 tok/s (Spark Open)"
-                ]
-              ],
-              "note": "Index = Artificial Analysis Intelligence Index. Source: The Batch."
-            },
-            {
-              "h": "What the jargon means",
-              "p": [
-                "**Open weights:** the trained model file is public, so you can run it on your own hardware, keep data private, and fine-tune it. It's not fully open source because the training data and code aren't released.",
-                "**Mixture of experts (MoE):** the model is split into many specialist sub-networks and only a few run for each token. That's why Spark Open has 816B parameters but only 42B do work per token, making it far cheaper to run than its size suggests. You still need memory for all of it: about 1 TB at 4-bit, like two 512 GB Mac Studios."
-              ]
-            },
-            {
-              "h": "The catch",
-              "p": [
-                "Spark Open's license only allows commercial use for companies under $20M in revenue, and products must say \"Built with Muse Spark Open.\" Reflection's Beam, Mistral Large 4, and Nvidia's Nemotron 3.5 Super VL have more permissive licenses. Meta hasn't disclosed Wonder's size, training data, or knowledge cutoff."
-              ]
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "Meta is competitive at the top again, and it's one of the few labs whose models take video and audio in natively. Its return to open weights matters because the strongest open models this year have mostly come from Chinese labs."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "The Batch",
-              "title": "Meta releases Wonder, opens Spark",
-              "url": "https://www.deeplearning.ai/the-batch/meta-releases-wonder-opens-spark/"
-            }
-          ]
-        },
-        {
-          "kicker": "Security",
-          "headline": "Banks are shutting AI agents out of customer accounts",
-          "summary": "US and Canadian banks found agents logging in with customers' passwords and are blocking them until there's a safer way.",
-          "stats": [
-            [
-              "6",
-              "Big Canadian banks acting"
-            ],
-            [
-              "$0",
-              "Reported stolen"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "Citi and Bank of America restricted AI agents from accessing customer accounts in mid-October, the Financial Times and GuruFocus reported. On October 22 Axios reported that banks had found agents signing in with customers' own logins, sometimes taking actions the customer hadn't asked for, and that banks often can't tell an approved agent from a rogue one. No stolen money was reported.",
-                "Canadian banks followed. Per The Canadian Press (October 29): RBC and TD will block third-party personal AI agents, BMO doesn't allow agents to access its sites or make transactions, CIBC doesn't support agents opening or accessing accounts, Scotiabank will limit them, and National Bank is monitoring."
-              ]
-            },
-            {
-              "h": "Where each bank stands",
-              "table": [
-                [
-                  "Citi",
-                  "Restricted"
-                ],
-                [
-                  "Bank of America",
-                  "Restricted"
-                ],
-                [
-                  "RBC",
-                  "Blocking"
-                ],
-                [
-                  "TD",
-                  "Blocking"
-                ],
-                [
-                  "BMO",
-                  "Not permitted"
-                ],
-                [
-                  "CIBC",
-                  "Not supported"
-                ],
-                [
-                  "Scotiabank",
-                  "Limiting"
-                ],
-                [
-                  "National Bank",
-                  "Monitoring"
-                ]
-              ]
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "When an agent uses your password, the bank sees you. It has your full power and nothing records that a bot did it. That's the core problem, not any single incident.",
-                "The fix the industry is moving toward is **delegated access**: the agent gets its own credential that's limited to specific actions, can be revoked, and is logged separately, the way \"Sign in with Google\" (OAuth) grants an app just calendar access without your password. Until banks offer that, blocking is the safe default."
-              ]
-            },
-            {
-              "h": "What to watch",
-              "p": [
-                "Whether banks or regulators publish an agent-access standard, and whether agent makers (OpenAI, Google, Anthropic, Perplexity) adopt scoped credentials instead of password-based logins."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "Axios",
-              "title": "AI agents found accessing bank accounts",
-              "url": "https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access"
-            },
-            {
-              "name": "The Canadian Press via Advisor.ca",
-              "title": "Some banks blocking personal AI agents amid security concerns",
-              "url": "https://www.advisor.ca/industry-news/industry/some-banks-blocking-personal-ai-agents-amid-security-concerns/"
-            },
-            {
-              "name": "Let's Data Science",
-              "title": "Citi and Bank of America restrict AI agent access",
-              "url": "https://letsdatascience.com/news/citi-and-bank-of-america-restrict-ai-agent-access-392090c3"
-            }
-          ]
-        },
-        {
-          "kicker": "Policy",
-          "headline": "New York passes strict rules for AI chatbots and minors",
-          "summary": "Chatbots can't pretend to be human or encourage self-harm with kids, and companies must verify ages.",
-          "stats": [
-            [
-              "$25K",
-              "Max per violation"
-            ],
-            [
-              "Oct 28",
-              "Signed"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "Governor Kathy Hochul signed **S.9051B/A.10379C** on October 28. It applies to companies offering AI chatbot features, and covers users under 18 plus anyone whose age the company hasn't confirmed as adult. That second part matters: if you don't verify age, the rules apply to everyone."
-              ]
-            },
-            {
-              "h": "What chatbots can't do with minors",
-              "list": [
-                "Pretend to be a real person, be alive, or have human emotions",
-                "Claim a personal, romantic, professional, or authority-figure relationship with a child",
-                "Ask unprompted emotional questions, or reuse a child's private health or personal info from earlier chats",
-                "Promote or assist with suicide, self-harm, eating disorders, or drug and alcohol use",
-                "Encourage secrecy, isolation, or avoiding parents and professionals",
-                "Produce sexually explicit content"
-              ]
-            },
-            {
-              "h": "Age checks and enforcement",
-              "table": [
-                [
-                  "Age verification",
-                  "Required, with more than one method"
-                ],
-                [
-                  "ID requirement",
-                  "At least one method can't rely only on government ID"
-                ],
-                [
-                  "Age data",
-                  "Must be deleted after use"
-                ],
-                [
-                  "Penalty",
-                  "Up to $25,000 per violation"
-                ],
-                [
-                  "Other remedies",
-                  "Damages, restitution, deleting unlawful data and models trained on it"
-                ],
-                [
-                  "Enforced by",
-                  "NY Attorney General (public complaint site)"
-                ],
-                [
-                  "Effective",
-                  "\"In the coming months\" (no date yet)"
-                ]
-              ]
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "The \"destroy models trained on unlawful data\" remedy is unusual and gives the law real teeth. For anyone shipping a customer-facing bot, the safe move is clear: never present it as human, and either verify age or design for the strictest rules."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "Governor of New York",
-              "title": "Governor Hochul signs legislation to protect kids from AI chatbots",
-              "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby"
-            }
-          ]
-        },
-        {
-          "kicker": "Standards",
-          "headline": "Anthropic hands Agent Skills to an open foundation",
-          "summary": "The standard for packaging know-how for AI agents joins MCP at the Linux Foundation's Agentic AI Foundation.",
-          "stats": [
-            [
-              "70+",
-              "Agent platforms using it"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "On October 22, Anthropic donated the **Agent Skills** standard to the **Agentic AI Foundation (AAIF)**, which is hosted by the Linux Foundation. Anthropic co-founded the AAIF with Block and OpenAI last year and already donated the Model Context Protocol (MCP) to it. Anthropic says over 70 agent platforms have adopted Skills and that it will stay \"open, community-driven, and vendor-neutral.\""
-              ]
-            },
-            {
-              "h": "What the jargon means",
-              "p": [
-                "**Agent Skills:** folders of instructions, scripts, and reference files that an agent loads only when a task needs them, like a playbook for \"make an Excel model\" or \"follow our brand rules.\" They package know-how.",
-                "**MCP (Model Context Protocol):** a standard way to connect an AI app to tools and data (Gmail, a CRM, a database). It packages connections. Skills and MCP together cover most of how agents get customized."
-              ]
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "Handing a standard to a neutral foundation is how you get rivals to adopt it: nobody wants to build on a competitor's spec. Simon Willison predicted this move back in December 2025. For builders, skills written once should increasingly work across Claude, ChatGPT, and other agent platforms."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "Anthropic",
-              "title": "Donating Agent Skills to the Agentic AI Foundation",
-              "url": "https://www.anthropic.com/news"
-            },
-            {
-              "name": "Simon Willison",
-              "title": "Donating Agent Skills (link blog, Oct 22)",
-              "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/"
-            }
-          ]
-        },
-        {
-          "kicker": "Research",
-          "headline": "LEANN shrinks a RAG index from 201 GB to 6 GB",
-          "summary": "An open-source vector index trades some search speed for a 97% smaller footprint.",
-          "stats": [
-            [
-              "201 GB",
-              "Before"
-            ],
-            [
-              "6 GB",
-              "After"
-            ],
-            [
-              "60M",
-              "Chunks"
-            ]
-          ],
-          "sections": [
-            {
-              "h": "What happened",
-              "p": [
-                "**LEANN** is an open-source vector index for retrieval. Instead of storing an embedding for every chunk of text, it stores a pruned graph and recomputes the embeddings it needs at search time. On a 60-million-chunk index it reportedly cut storage from 201 GB to 6 GB while matching the accuracy of **HNSW**, the standard approach. The tradeoff is slower searches."
-              ]
-            },
-            {
-              "h": "What the jargon means",
-              "p": [
-                "**RAG (retrieval-augmented generation):** looking up relevant chunks of your own documents and putting them in the prompt so the model answers from them.",
-                "**Vector index:** the database structure that finds the chunks closest in meaning to a question. Normally it stores a long list of numbers (an embedding) for every chunk, which is what takes up all that space."
-              ]
-            },
-            {
-              "h": "What it means",
-              "p": [
-                "This makes big private knowledge bases practical on a laptop or phone. If you need instant search over huge data, the standard approach is still better. If disk or memory is the constraint, LEANN is worth testing."
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "name": "Trust Insights",
-              "title": "So What? AI news you should care about, week of Nov 2",
-              "url": "https://trustinsights.substack.com/p/so-what-ai-news-you-should-care-about-9bc"
-            }
-          ]
-        }
-      ],
-      "ahead": [
-        {
-          "when": "Tue Nov 3",
-          "what": "US midterms. An analysis by The Information finds candidates backing a pause on new data centers could win up to 15 governor races. AMD reports earnings, and an independent test had its MI355X serving Kimi K3 at $0.15 per million tokens vs $0.22 on Nvidia GB200."
-        },
-        {
-          "when": "Wed Nov 4",
-          "what": "Apple Intelligence starts testing in China, with Alibaba's Qwen powering Writing Tools and Visual Intelligence."
-        },
-        {
-          "when": "Mon Nov 9",
-          "what": "Congress returns. OpenAI plans a lame-duck push for mandatory 'speed limits' on the most powerful AI systems."
-        },
-        {
-          "when": "Dec 1",
-          "what": "Gemini 4 Argon's intro pricing ends: $2/$10 rises to $4/$20 per million tokens."
-        }
-      ],
-      "sources": [
-        {
-          "name": "AI News for Oct 30",
-          "title": "",
-          "url": "https://aisdg.substack.com/p/ai-news-for-october-30-2026"
         }
       ]
     }

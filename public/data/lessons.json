@@ -4079,6 +4079,68 @@
         "Explain why AWS split Ergo's inference between Trainium3 and a separate system.",
         "Reading the prompt (prefill) is parallel math that suits a general accelerator like Trainium3. Writing the answer (decode) goes one token at a time and is limited by how fast weights come out of memory. Putting the weights in on-chip memory next to the compute removes that bottleneck, so a separate decode system can generate much faster, which is where AWS's roughly 5x speedup claim comes from."
       ]
+    },
+    {
+      "id": "nw71",
+      "added": "2026-12-02",
+      "t": "Cyber Ranges: How Testers Measure an AI's Hacking Ability",
+      "cards": [
+        "A **cyber range** is a complete simulated network (servers, user accounts, defenses, sensitive data) that an AI agent must break into on its own, step by step. It is much harder than a **capture-the-flag (CTF)** puzzle, which tests one isolated skill. Ranges test whether a model can chain many steps toward a goal over hours.",
+        "The **starting position** changes everything. An **outside start** means the attacker begins on the internet; **assumed compromise** means it starts already inside, as if a phishing email had worked. Whether **safeguards** are on matters too: labs and testers often switch them off to measure raw capability, so the result is a **ceiling on what the model can do**, not what a public user can make it do.",
+        "Ranges also leave things out: usually no live defenders, no real users, smaller networks, no cloud. So a solved range shows **capability to intrude**, not the ability to stay hidden or cause real harm. And ranges **saturate**: once top models solve them every time, they stop telling you anything, which is why testers keep building harder ones."
+      ],
+      "terms": [
+        [
+          "Cyber range",
+          "A full simulated network used to test end-to-end attacks."
+        ],
+        [
+          "Capture the flag (CTF)",
+          "A single security puzzle with one hidden answer; tests isolated skills."
+        ],
+        [
+          "Assumed compromise",
+          "A test that starts the attacker already inside the network."
+        ],
+        [
+          "Elicitation",
+          "The effort testers put into getting a model's best performance (prompts, tools, time, tokens)."
+        ],
+        [
+          "Saturation",
+          "When a test is solved so reliably it no longer separates models."
+        ]
+      ],
+      "qs": [
+        [
+          "A model solves a range in every run with safeguards turned off. What does that tell you about the public product?",
+          "Little directly; it measures raw capability, and safeguards may block much of it in public use",
+          "The public product can do the same attack",
+          "The public product is safe",
+          "Nothing at all about the model",
+          "Safeguards-off tests show what the underlying model can do, which is the right input for risk decisions but not a description of the deployed product."
+        ],
+        [
+          "Testers discover their models started inside the network with more access than planned. How should you read the results?",
+          "As an assumed-compromise result, easier than starting from outside",
+          "As proof the models can break in from the internet",
+          "As invalid and meaningless",
+          "As harder than intended",
+          "A head start skips the initial-access step, so the result covers what happens after a breach, not the breach itself."
+        ],
+        [
+          "Why might a lab call its cyber test results 'a floor, not a ceiling'?",
+          "More time, tokens, tools or better prompting could raise scores further",
+          "Because the models were cheating",
+          "Because the range was too easy",
+          "Because results always shrink in real networks",
+          "Test results reflect a fixed elicitation budget; stronger elicitation usually uncovers more capability."
+        ]
+      ],
+      "ex": [
+        "Explain why a model solving a simulated corporate network doesn't automatically mean it can hack a real company, and why it still matters.",
+        "A range is controlled: no defenders watching, no real users, a smaller network, often a head start and safeguards off. So it shows the model can plan and execute a multi-step intrusion, not that it can avoid detection or keep access in the wild. It still matters because initial capability is the hard part to build, costs per attempt are low, and real attackers can add stealth and persistence with other tools."
+      ]
     }
   ]
 }
